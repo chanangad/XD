@@ -1145,6 +1145,22 @@
             </p>
           </div>
           <div class="trouble-item">
+            <p class="trouble-item__q">Readings on the watch are a few minutes old</p>
+            <p class="trouble-item__a">
+              This is expected. Garmin only allows a watch face to fetch data in the background
+              <strong>every 5 minutes</strong> &mdash; a limit of the Connect IQ platform itself, not a
+              setting that can be changed. Your sensor also reports on its own schedule, and the two
+              cycles are not synchronised, so the age shown on the watch normally moves between roughly
+              0 and 10 minutes. This is not caused by battery optimisation, and no watch face on any
+              Garmin device can refresh faster than this.
+            </p>
+            <p class="trouble-item__a">
+              If a reading becomes genuinely stale &mdash; 15 minutes or older &mdash; LoopFace strikes
+              a line through the glucose value, so you can tell at a glance that it is no longer
+              current. If you see that regularly, or data stops entirely, check the entry below.
+            </p>
+          </div>
+          <div class="trouble-item">
             <p class="trouble-item__q">Data stops after a few hours</p>
             <p class="trouble-item__a">
               Your phone's battery optimisation is killing the companion app. Disable battery
