@@ -65,6 +65,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=2">
+  <style>
+    /* Beautiful Sugar, the sister face (added 2026-12-16) */
+    .sister-app {
+      display: grid; grid-template-columns: 240px 1fr; gap: 2rem; align-items: center;
+      margin: 3.5rem 0 0; padding: 1.75rem; border-radius: 24px;
+      background: var(--surface-low); border: 1px solid var(--outline);
+    }
+    .sister-app__media img { display: block; width: 100%; height: auto; border-radius: 18px; }
+    .sister-app__eyebrow {
+      margin: 0 0 .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .sister-app__links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+    @media (max-width: 720px) {
+      .sister-app { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.25rem; }
+      .sister-app__media { max-width: 260px; }
+    }
+  </style>
 </head>
 
 <body>
@@ -340,6 +358,23 @@
         </figure>
       </div>
       <p class="reviews__all"><a href="https://apps.garmin.com/apps/df1d472a-ffc8-4890-8820-12cee16da2db" target="_blank" rel="noreferrer">Read all reviews on the Connect IQ Store →</a></p>
+    </section>
+
+    <section class="sister-app" aria-labelledby="sister-title">
+      <div class="sister-app__media">
+        <img src="./assets/beautiful-sugar.jpg" alt="Beautiful Sugar watch face on a Garmin watch: glucose with trend and graph around the time, with basal, insulin and carbs" width="280" height="280" loading="lazy">
+      </div>
+      <div class="sister-app__body">
+        <p class="sister-app__eyebrow">New from the same developer</p>
+        <h2 class="section-title" id="sister-title"><span class="notranslate" translate="no">Beautiful Sugar</span></h2>
+        <p class="section-lede">
+          A second glucose watch face, where looks came first. The same data sources as this one, with a big clear time, a glucose graph, and layouts, colour themes and fonts to make it your own. Free to try for 24 hours.
+        </p>
+        <div class="sister-app__links">
+          <a class="btn btn--primary" href="https://chandigital.in/sugar/" target="_blank" rel="noopener">See Beautiful Sugar</a>
+          <a class="btn btn--ghost" href="https://apps.garmin.com/apps/97c10314-5a3b-45a6-b2d4-a07ae73fc9fe" target="_blank" rel="noreferrer">Connect IQ Store</a>
+        </div>
+      </div>
     </section>
   </main>
 
