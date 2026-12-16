@@ -1,0 +1,46 @@
+# Keeps loopface.app's Connect IQ rating current (the reviews heading and the
+# search-engine data). Daily, and on demand from the Actions tab ("Run
+# workflow"). Commits to main only when a number changed. The script refuses
+# to write on anything unexpected (store down, a rating outside 1-5, a sharp
+# fall in reviews); the run then fails and GitHub emails the repo owner.
+name: Refresh ratings
+
+on:
+  schedule:
+    - cron: "47 2 * * *"   # 02:47 UTC, 08:17 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: refresh-ratings
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the rating and update index.html
+        run: python3 .github/scripts/refresh-ratings.py
+
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Rating unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Ratings: daily refresh from Garmin Connect IQ"
+          git pull --rebase
+          git push
+          # A push made by a workflow does not always start a Pages build.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent
