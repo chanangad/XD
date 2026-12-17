@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LoopFace — XDrip+/AAPS Watch Face for Garmin</title>
-  <meta name="description" content="A Garmin watch face for AndroidAPS, xDrip+, Spike and Nightscout users: live glucose, trend, IOB/COB/TBR and a background graph. Free to try for 12 hours, then support development to unlock it.">
+  <meta name="description" content="A Garmin watch face for AndroidAPS, xDrip+, Spike and Nightscout users: live glucose, trend, IOB/COB/TBR and a background graph. Free to try for a week, then support development to unlock it.">
   <meta name="theme-color" content="#0f1715">
   <link rel="icon" type="image/png" href="./assets/loopface-favicon.png">
   <link rel="apple-touch-icon" href="./assets/loopface-favicon.png">
@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://loopface.app/">
   <meta property="og:site_name" content="LoopFace">
   <meta property="og:title" content="LoopFace — XDrip+/AAPS Watch Face for Garmin">
-  <meta property="og:description" content="A Garmin watch face for AndroidAPS, xDrip+, Spike and Nightscout users: live glucose, trend, IOB/COB/TBR and a background graph. Free to try for 12 hours, then support development to unlock it.">
+  <meta property="og:description" content="A Garmin watch face for AndroidAPS, xDrip+, Spike and Nightscout users: live glucose, trend, IOB/COB/TBR and a background graph. Free to try for a week, then support development to unlock it.">
   <meta property="og:image" content="https://loopface.app/assets/hero.jpg">
   <meta property="og:image:alt" content="XDrip+/AAPS Watch Face shown on a Garmin watch">
   <meta property="og:locale" content="en_US">
@@ -25,7 +25,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LoopFace — XDrip+/AAPS Watch Face for Garmin">
-  <meta name="twitter:description" content="A Garmin watch face for AndroidAPS, xDrip+, Spike and Nightscout users: live glucose, trend, IOB/COB/TBR and a background graph. Free to try for 12 hours, then support development to unlock it.">
+  <meta name="twitter:description" content="A Garmin watch face for AndroidAPS, xDrip+, Spike and Nightscout users: live glucose, trend, IOB/COB/TBR and a background graph. Free to try for a week, then support development to unlock it.">
   <meta name="twitter:image" content="https://loopface.app/assets/hero.jpg">
   <meta name="twitter:image:alt" content="XDrip+/AAPS Watch Face shown on a Garmin watch">
 
@@ -137,6 +137,12 @@
         and check out. Your unlock is tied to that code and syncs back to the watch within a few
         minutes.
       </p>
+      <p class="page-copy panel__intro" id="support-again-note" hidden>
+        Already unlocked? Thank you for supporting again. Enter your watch's claim code and choose any
+        amount; your watch stays unlocked. From the next update the code is under Unlock in the watch
+        face's settings on the watch. Can't find it? Email <a href="mailto:contact@chandigital.in">contact@chandigital.in</a>
+        and we'll look it up.
+      </p>
       <div class="feedback-callout">
         <span class="feedback-callout__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -171,7 +177,7 @@
               <label for="claim-code-input">Watch claim code</label>
               <div class="prefix-input">
                 <span class="prefix-input__prefix" aria-hidden="true">XD-</span>
-                <input id="claim-code-input" name="claim-code" type="text" required placeholder="12345678" autocomplete="off" spellcheck="false">
+                <input id="claim-code-input" name="claim-code" type="text" required placeholder="1234 5678 9012" autocomplete="off" spellcheck="false">
               </div>
             </div>
             <div class="form-row">
@@ -295,7 +301,7 @@
               <label for="restore-claim-code-input">Watch claim code</label>
               <div class="prefix-input">
                 <span class="prefix-input__prefix" aria-hidden="true">XD-</span>
-                <input id="restore-claim-code-input" name="restore-claim-code" type="text" required placeholder="12345678" autocomplete="off" spellcheck="false">
+                <input id="restore-claim-code-input" name="restore-claim-code" type="text" required placeholder="1234 5678 9012" autocomplete="off" spellcheck="false">
               </div>
             </div>
             <div class="field">
@@ -323,7 +329,8 @@
           If LoopFace has made your day a little easier, consider chipping in. It goes directly towards keeping the app updated and adding new features.
         </p>
       </div>
-      <p class="section-lede" style="margin-top:1rem;font-size:.875rem">Changed watch or reinstalled? Use the <strong>Restore access</strong> tab below to move your unlock to the new device.</p>
+      <p class="section-lede" style="margin-top:1rem;font-size:.875rem">Already unlocked and want to chip in again? <a href="./support/">Support LoopFace again</a> with your watch's claim code.</p>
+      <p class="section-lede" style="margin-top:.5rem;font-size:.875rem">Changed watch or reinstalled? Use the <strong>Restore access</strong> tab below to move your unlock to the new device.</p>
     </section>
 
     <section class="reviews" aria-labelledby="reviews-title">
@@ -411,16 +418,25 @@
     claimCodeInput.value = initialClaimCode;
     restoreClaimCodeInput.value = initialClaimCode;
     activateTab(initialTab, false);
+    // loopface.app/support (and the watch's Unlock screen once unlocked) opens
+    // the same form for a further payment; the licence stays paid.
+    if (query("support") === "1") {
+      document.getElementById("support-again-note").hidden = false;
+    }
 
+    // Watches show the code grouped in fours ("XD-1234 5678 9012"; older
+    // versions "XD-12345678"). Spaces and dashes are kept while typing and
+    // dropped when the code is sent.
     function stripClaimPrefix(value) {
       var suffix = value.trim().toUpperCase();
-      if (suffix.startsWith("XD-")) { suffix = suffix.slice(3); }
+      if (/^XD[\s-]/.test(suffix)) { suffix = suffix.replace(/^XD[\s-]+/, ""); }
       else if (suffix.startsWith("RZ-")) { suffix = suffix.slice(3); }
       return suffix;
     }
 
     function formatClaimCode(suffix) {
-      return suffix ? CLAIM_PREFIX + suffix.trim().toUpperCase() : "";
+      const digits = stripClaimPrefix(suffix || "").replace(/[\s-]/g, "");
+      return digits ? CLAIM_PREFIX + digits : "";
     }
 
     function setPanelStatus(node, message, kind) {
