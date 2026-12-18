@@ -19,7 +19,7 @@
   <meta property="og:title" content="LoopFace — XDrip+/AAPS Watch Face for Garmin">
   <meta property="og:description" content="A Garmin watch face for AndroidAPS, xDrip+, Spike and Nightscout users: live glucose, trend, IOB/COB/TBR and a background graph. Free to try for a week, then support development to unlock it.">
   <meta property="og:image" content="https://loopface.app/assets/hero.jpg">
-  <meta property="og:image:alt" content="XDrip+/AAPS Watch Face shown on a Garmin watch">
+  <meta property="og:image:alt" content="LoopFace watch face on a Garmin watch">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
@@ -27,7 +27,7 @@
   <meta name="twitter:title" content="LoopFace — XDrip+/AAPS Watch Face for Garmin">
   <meta name="twitter:description" content="A Garmin watch face for AndroidAPS, xDrip+, Spike and Nightscout users: live glucose, trend, IOB/COB/TBR and a background graph. Free to try for a week, then support development to unlock it.">
   <meta name="twitter:image" content="https://loopface.app/assets/hero.jpg">
-  <meta name="twitter:image:alt" content="XDrip+/AAPS Watch Face shown on a Garmin watch">
+  <meta name="twitter:image:alt" content="LoopFace watch face on a Garmin watch">
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -78,7 +78,53 @@
       text-transform: uppercase; color: var(--accent);
     }
     .sister-app__links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+    /* What's new in 2.0 */
+    .whats-new { margin: 3.5rem 0 0; }
+    .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .feature-card {
+      margin: 0; overflow: hidden; background: var(--surface-low);
+      border: 1px solid var(--outline); border-radius: 1.25rem;
+    }
+    .feature-card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 620; }
+    .feature-card__body { padding: 1.25rem 1.5rem 1.5rem; }
+    .feature-card__title { margin: 0 0 .4rem; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+    .feature-card__copy { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.65; }
+    .whats-new__note { margin-top: 1.25rem; font-size: .98rem; }
+    .whats-new__note strong { color: var(--ink); }
+    /* Already unlocked: a quiet note, not a second ask */
+    .coffee { display: grid; gap: .5rem; padding: 1.1rem 1.4rem; background: var(--surface-low); border: 1px solid var(--outline); border-radius: 1rem; }
+    .coffee__note { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+    .coffee__note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .coffee__note strong { color: var(--ink); }
+    /* Buy me a coffee: the amount picker */
+    .coffee-dialog {
+      width: min(26rem, calc(100vw - 2rem)); padding: 1.6rem; color: var(--ink);
+      background: var(--surface); border: 1px solid var(--outline); border-radius: 1.25rem;
+      font-family: var(--body-font);
+    }
+    .coffee-dialog::backdrop { background: rgba(5, 10, 9, 0.72); }
+    .coffee-dialog__title { margin: 0 0 .35rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+    .coffee-dialog__copy { margin: 0 0 1.1rem; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+    .coffee-pick { display: grid; gap: .6rem; padding: 1.1rem 1.1rem 1.2rem; background: var(--surface-high); border: 1px solid var(--outline); border-radius: 1rem; }
+    .coffee-pick__cups { margin: 0; min-height: 1.9rem; font-size: 1.35rem; letter-spacing: .06em; line-height: 1.4; }
+    .coffee-pick__line { margin: 0; display: flex; justify-content: space-between; align-items: baseline; font-size: 1.05rem; font-weight: 700; }
+    .coffee-pick__amount { color: var(--accent-green); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .coffee-pick__slider { width: 100%; margin: .3rem 0 .5rem; accent-color: var(--accent); cursor: pointer; }
+    .coffee-pick__custom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); font-size: .9rem; }
+    .coffee-pick__money { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .7rem; background: var(--surface-low); border: 1px solid var(--outline); border-radius: .7rem; color: var(--ink); font-weight: 700; }
+    .coffee-pick__money:focus-within { border-color: var(--accent); }
+    .coffee-pick__money input { width: 5.2rem; background: none; border: 0; outline: none; color: var(--ink); font-family: inherit; font-size: 1rem; font-weight: 700; text-align: right; }
+    .coffee-pick__error { margin: 0; color: var(--alert); font-size: .85rem; }
+    .coffee-pick__go { width: 100%; min-height: 3rem; margin-top: .3rem; }
+    .coffee-dialog__foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.1rem; }
+    .coffee-dialog__small { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.5; }
+    .coffee-dialog__close {
+      flex-shrink: 0; padding: .5rem .9rem; background: none; border: 1px solid var(--outline); border-radius: 999px;
+      color: var(--muted); font-family: inherit; font-size: .85rem; font-weight: 600; cursor: pointer;
+    }
+    .coffee-dialog__close:hover { color: var(--ink); border-color: var(--accent); }
     @media (max-width: 720px) {
+      .feature-grid { grid-template-columns: 1fr; }
       .sister-app { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.25rem; }
       .sister-app__media { max-width: 260px; }
     }
@@ -98,7 +144,7 @@
     <section class="hero">
       <div class="hero__media">
         <div class="hero__image-card">
-          <img src="./assets/hero.jpg" alt="XDrip+/AAPS Watch Face shown on a Garmin watch" width="500" height="500">
+          <img src="./assets/hero.jpg?v=2" alt="LoopFace on a Garmin watch: glucose 145 with its trend, the time, and a graph with low and high limits" width="500" height="500">
         </div>
       </div>
 
@@ -109,8 +155,8 @@
           <span>right where you glance</span>
         </h1>
         <p class="hero__copy">
-          Built by a T1D, for the T1D community worldwide.           Live glucose, trend arrow, delta, IOB/COB/TBR and a background graph — all around
-          a time-first design. Works with AndroidAPS, xDrip+, Spike and Nightscout.
+          Built by a T1D, for the T1D community worldwide.           Live glucose, trend arrow, delta, IOB/COB/TBR and a graph — all around
+          a time-first design, in the fonts and colours you choose. Works with AndroidAPS, xDrip+, Spike and Nightscout.
           Nightscout users with a looping system now get IOB, COB and basal rate too.
         </p>
 
@@ -322,15 +368,52 @@
         </div>
       </section>
     </section>
-    <section class="support-why" aria-labelledby="why-title">
+    <section class="whats-new" aria-labelledby="new-title">
       <div class="section-head">
-        <h2 class="section-title" id="why-title">Support my work</h2>
+        <span class="section-eyebrow">New in version 2.0</span>
+        <h2 class="section-title" id="new-title">Make it yours</h2>
         <p class="section-lede">
-          If LoopFace has made your day a little easier, consider chipping in. It goes directly towards keeping the app updated and adding new features.
+          LoopFace 2.0 lets you choose how the face looks, from the watch itself or from your phone.
         </p>
       </div>
-      <p class="section-lede" style="margin-top:1rem;font-size:.875rem">Already unlocked and want to chip in again? <a href="./support/">Support LoopFace again</a> with your watch's claim code.</p>
-      <p class="section-lede" style="margin-top:.5rem;font-size:.875rem">Changed watch or reinstalled? Use the <strong>Restore access</strong> tab below to move your unlock to the new device.</p>
+      <div class="feature-grid">
+        <figure class="feature-card">
+          <img src="./assets/feature-fonts.jpg" alt="LoopFace on three watches, each with a different number font" width="1200" height="620" loading="lazy">
+          <figcaption class="feature-card__body">
+            <h3 class="feature-card__title">Choose how your numbers look</h3>
+            <p class="feature-card__copy">Twelve fonts for the time, glucose and delta, and a matching font for the small values. Each one is sized for your watch.</p>
+          </figcaption>
+        </figure>
+        <figure class="feature-card">
+          <img src="./assets/feature-colours.jpg" alt="LoopFace on three watches in aqua, rose and gold, above a row of colour choices" width="1200" height="620" loading="lazy">
+          <figcaption class="feature-card__body">
+            <h3 class="feature-card__title">Your own colours</h3>
+            <p class="feature-card__copy">Set the colours for in range, high and low, and for the hours, minutes, values, labels and icons. There are softer shades for AMOLED screens.</p>
+          </figcaption>
+        </figure>
+        <figure class="feature-card">
+          <img src="./assets/feature-graph.jpg" alt="A close look at the graph, with the 180 and 70 limits and the 1 hour and 2 hour marks" width="1200" height="620" loading="lazy">
+          <figcaption class="feature-card__body">
+            <h3 class="feature-card__title">A clearer graph</h3>
+            <p class="feature-card__copy">Wider than before, with your low and high limits marked. Turn on hour marks if you want them.</p>
+          </figcaption>
+        </figure>
+        <figure class="feature-card">
+          <img src="./assets/feature-menu.jpg" alt="The font picker and the colour picker on the watch" width="1200" height="620" loading="lazy">
+          <figcaption class="feature-card__body">
+            <h3 class="feature-card__title">Settings on your wrist</h3>
+            <p class="feature-card__copy">Change all of it from the watch, or from your phone as before. Fonts and colours are picked from a grid, so you see each one before you choose.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="section-lede whats-new__note"><strong>It stays unlocked.</strong> Your support is tied to your watch with a 12-digit code, so LoopFace stays unlocked when you reinstall it or change phones. After updating from an older version, see <a href="./docs/#troubleshooting">the setup guide</a> if the watch shows no &ldquo;Customize&rdquo; option.</p>
+    </section>
+
+    <section class="support-why" aria-label="Already unlocked">
+      <div class="coffee">
+        <p class="coffee__note">Already unlocked? Nothing more is needed. If you ever feel like it, you can <a href="./support/" data-coffee>buy me a coffee</a> &#9749;</p>
+        <p class="coffee__note">Changed watch or reinstalled? Use the <strong>Restore access</strong> tab above to move your unlock to the new device.</p>
+      </div>
     </section>
 
     <section class="reviews" aria-labelledby="reviews-title">
@@ -385,6 +468,26 @@
     </section>
   </main>
 
+  <dialog class="coffee-dialog" id="coffee-dialog" aria-labelledby="coffee-title">
+    <h2 class="coffee-dialog__title" id="coffee-title">Buy me a coffee</h2>
+    <p class="coffee-dialog__copy">Thank you. Slide to choose how many, then continue to a secure checkout. Your watch stays unlocked either way.</p>
+    <div class="coffee-pick">
+      <p class="coffee-pick__cups" id="coffee-cups" aria-hidden="true">&#9749;</p>
+      <p class="coffee-pick__line"><span id="coffee-count">1 coffee</span> <span class="coffee-pick__amount notranslate" translate="no" id="coffee-amount">$3</span></p>
+      <input type="range" class="coffee-pick__slider" id="coffee-slider" min="1" max="10" step="1" value="1" aria-label="Number of coffees">
+      <label class="coffee-pick__custom" for="coffee-custom">
+        <span>Or your own amount</span>
+        <span class="coffee-pick__money"><span class="notranslate" translate="no" aria-hidden="true">$</span><input type="number" id="coffee-custom" inputmode="decimal" min="1" max="500" step="0.5" placeholder="e.g. 20" autocomplete="off"></span>
+      </label>
+      <p class="coffee-pick__error" id="coffee-error" hidden>Enter an amount between $1 and $500.</p>
+      <button type="button" class="btn btn--primary coffee-pick__go" id="coffee-go">Continue to checkout</button>
+    </div>
+    <div class="coffee-dialog__foot">
+      <p class="coffee-dialog__small">Payment is handled by Dodo Payments. No claim code needed.</p>
+      <button type="button" class="coffee-dialog__close" id="coffee-close">Not now</button>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <nav class="site-footer__links">
       <a href="./">Home</a>
@@ -392,6 +495,7 @@
       <a href="./privacy/">Privacy Policy</a>
       <a href="./terms/">Terms of Service</a>
       <a href="./refund/">Refund Policy</a>
+      <a href="./support/" data-coffee>Buy me a coffee</a>
       <a href="mailto:contact@chandigital.in">Support</a>
     </nav>
     <p class="site-footer__legal">LoopFace is an independent app and is not affiliated with or endorsed by Garmin, Nightscout, xDrip+, or AAPS.</p>
@@ -562,6 +666,58 @@
       } catch (e) {
         return false;
       }
+    })();
+
+    // Buy me a coffee. Outside India: pick an amount, then Dodo's own checkout for
+    // the pay-what-you-want product, with the amount set. No claim code: the
+    // licence is not touched. India keeps the support form (Razorpay, GST invoice).
+    (function() {
+      const dialog = document.getElementById("coffee-dialog");
+      const preview = query("coffee") === "1";   // lets the picker be seen from India too
+      if ((isIndia && !preview) || !dialog || typeof dialog.showModal !== "function") { return; }
+      const DODO_COFFEE_URL = "https://checkout.dodopayments.com/buy/pdt_0NgFWV3R31OyJLvP2iX6d";
+      document.querySelectorAll("[data-coffee]").forEach((link) => {
+        link.addEventListener("click", (event) => { event.preventDefault(); dialog.showModal(); });
+      });
+      document.getElementById("coffee-close").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => { if (event.target === dialog) { dialog.close(); } });
+      if (preview) { dialog.showModal(); }
+      const PRICE = 3;   // US dollars a coffee
+      const slider = document.getElementById("coffee-slider");
+      const custom = document.getElementById("coffee-custom");
+      const error = document.getElementById("coffee-error");
+      // The amount to charge: the typed one when there is one, else the slider's.
+      // null when what was typed is not an amount from $1 to $500.
+      function chosenAmount() {
+        const typed = custom.value.trim();
+        if (typed === "") { return Number(slider.value) * PRICE; }
+        const amount = Math.round(Number(typed) * 100) / 100;
+        return (Number.isFinite(amount) && amount >= 1 && amount <= 500) ? amount : null;
+      }
+      function showPick() {
+        const amount = chosenAmount();
+        const typed = custom.value.trim() !== "";
+        const cups = typed ? Math.max(1, Math.min(10, Math.round((amount || 0) / PRICE))) : Number(slider.value);
+        document.getElementById("coffee-cups").textContent = "\u2615".repeat(cups);
+        document.getElementById("coffee-count").textContent = typed ? "Your amount" : (cups === 1 ? "1 coffee" : `${cups} coffees`);
+        document.getElementById("coffee-amount").textContent = amount === null ? "$" : `$${amount}`;
+        error.hidden = true;
+      }
+      slider.addEventListener("input", () => { custom.value = ""; showPick(); });
+      custom.addEventListener("input", showPick);
+      showPick();
+      document.getElementById("coffee-go").addEventListener("click", () => {
+        const amount = chosenAmount();
+        if (amount === null) { error.hidden = false; custom.focus(); return; }
+        const params = new URLSearchParams({
+          quantity: "1",
+          paymentAmount: String(amount),
+          redirect_url: "https://loopface.app/thanks/",
+          metadata_kind: "coffee",
+          metadata_app_name: "XDrip+/AAPS Watch Face"
+        });
+        window.location.href = `${DODO_COFFEE_URL}?${params.toString()}`;
+      });
     })();
 
     if (!isIndia) {

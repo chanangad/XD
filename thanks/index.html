@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" href="../assets/loopface-favicon.png">
+  <link rel="apple-touch-icon" href="../assets/loopface-favicon.png">
+  <title>Thank you | LoopFace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=2">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="topbar__brand notranslate" translate="no" href="../">LoopFace</a>
+  </header>
+
+  <main class="page-shell">
+    <section class="panel panel--narrow">
+      <h1 class="panel__title" id="thanks-title">Thank you &#9749;</h1>
+      <p class="page-copy" id="thanks-copy">That coffee goes straight into keeping LoopFace updated. Nothing changes on your watch: it stays unlocked.</p>
+      <p class="page-copy"><a href="../" style="color:var(--accent);text-decoration:underline">Back to LoopFace</a></p>
+    </section>
+  </main>
+
+  <script>
+    // Dodo adds status to the return address. Anything but a success gets a plain note.
+    const status = new URLSearchParams(window.location.search).get("status");
+    if (status && status !== "succeeded") {
+      document.getElementById("thanks-title").textContent = "No payment was made";
+      document.getElementById("thanks-copy").textContent = "The checkout did not complete, so nothing was charged. You can try again from the LoopFace page.";
+    }
+  </script>
+</body>
+
+</html>
