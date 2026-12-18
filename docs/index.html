@@ -661,17 +661,17 @@
         <span class="breadcrumb__sep">›</span>
         <span>Documentation</span>
         <span class="breadcrumb__sep">›</span>
-        <span>xDrip+, AAPS, Spike &amp; Nightscout — Setup</span>
+        <span>Setup</span>
       </nav>
 
       <!-- Page header -->
       <header class="docs-page-header" id="intro">
         <span class="docs-eyebrow">Documentation</span>
-        <h1 class="docs-title">xDrip+, AAPS, Spike &amp; Nightscout — Installation &amp; Setup</h1>
+        <h1 class="docs-title">Set Up LoopFace on Your Garmin</h1>
         <p class="docs-subtitle">
-          Connect your CGM data to your Garmin watch using xDrip+ (Android), AAPS (Android),
-          Spike (iOS), or Nightscout. Local sources work without internet — data flows over Bluetooth.
-          Nightscout requires your site to be reachable from your phone.
+          Connect your CGM data to your Garmin watch using Dexcom (Share), AAPS (Android), xDrip+ (Android),
+          Juggluco (Android), Spike (iOS) or Nightscout. AAPS, xDrip+, Juggluco and Spike work without internet:
+          data flows from your phone over Bluetooth. Dexcom and Nightscout need your phone to be online.
         </p>
       </header>
 
@@ -1355,7 +1355,7 @@
             <p class="trouble-item__q">The watch shows "HTTP 400" or "Invalid Format"</p>
             <p class="trouble-item__a">
               The selected data source doesn't match what's running on your phone. Double-check your
-              Data Source setting in LoopFace matches the app you configured (AAPS, xDrip+, or Spike).
+              Data Source setting in LoopFace matches the app you configured (AAPS, xDrip+, Juggluco or Spike).
               Restart both your companion app and Garmin Connect.
             </p>
           </div>
@@ -1413,7 +1413,7 @@
               <code>sgv.json</code> URL including <code>https://</code>. Verify the URL returns data when
               opened in your phone's browser. If your site requires authentication, append
               <code>?token=YOUR_READ_TOKEN</code> to the URL. Also confirm your phone has an active
-              internet connection — unlike AAPS/xDrip+/Spike, Nightscout requires internet access.
+              internet connection — unlike AAPS, xDrip+, Juggluco and Spike, Nightscout requires internet access.
             </p>
           </div>
           <div class="trouble-item">
