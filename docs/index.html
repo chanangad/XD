@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Setup Guide — LoopFace</title>
-  <meta name="description" content="Step-by-step instructions for connecting LoopFace to AndroidAPS, xDrip+ or Spike on your Garmin watch.">
+  <title>LoopFace Setup Guide: Dexcom, Juggluco, AAPS and xDrip+ on Garmin</title>
+  <meta name="description" content="Step-by-step setup for LoopFace on a Garmin watch: connect Dexcom (Share), Juggluco, AndroidAPS, xDrip+, Spike or Nightscout, then choose your fonts and colours.">
   <meta name="theme-color" content="#0f1715">
   <link rel="icon" type="image/png" href="../assets/loopface-favicon.png">
   <link rel="apple-touch-icon" href="../assets/loopface-favicon.png">
@@ -15,16 +15,16 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://loopface.app/docs/">
   <meta property="og:site_name" content="LoopFace">
-  <meta property="og:title" content="Setup Guide — LoopFace">
-  <meta property="og:description" content="Step-by-step instructions for connecting LoopFace to AndroidAPS, xDrip+ or Spike on your Garmin watch. No internet required.">
+  <meta property="og:title" content="LoopFace Setup Guide: Dexcom, Juggluco, AAPS and xDrip+ on Garmin">
+  <meta property="og:description" content="Step-by-step setup for LoopFace on a Garmin watch: connect Dexcom (Share), Juggluco, AndroidAPS, xDrip+, Spike or Nightscout, then choose your fonts and colours.">
   <meta property="og:image" content="https://loopface.app/assets/hero.jpg">
   <meta property="og:image:alt" content="LoopFace watch face on a Garmin watch">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Setup Guide — LoopFace">
-  <meta name="twitter:description" content="Step-by-step instructions for connecting LoopFace to AndroidAPS, xDrip+ or Spike on your Garmin watch.">
+  <meta name="twitter:title" content="LoopFace Setup Guide: Dexcom, Juggluco, AAPS and xDrip+ on Garmin">
+  <meta name="twitter:description" content="Step-by-step setup for LoopFace on a Garmin watch: connect Dexcom (Share), Juggluco, AndroidAPS, xDrip+, Spike or Nightscout, then choose your fonts and colours.">
   <meta name="twitter:image" content="https://loopface.app/assets/hero.jpg">
   <meta name="twitter:image:alt" content="LoopFace watch face on a Garmin watch">
 
@@ -33,8 +33,8 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "xDrip+, AAPS & Spike — Installation & Setup",
-    "description": "Step-by-step instructions for connecting LoopFace to AndroidAPS, xDrip+ or Spike on your Garmin watch.",
+    "headline": "LoopFace setup: Dexcom, Juggluco, AndroidAPS, xDrip+, Spike and Nightscout on Garmin",
+    "description": "Step-by-step setup for LoopFace on a Garmin watch: connect Dexcom (Share), Juggluco, AndroidAPS, xDrip+, Spike or Nightscout, then choose your fonts and colours.",
     "url": "https://loopface.app/docs/",
     "inLanguage": "en-US",
     "isPartOf": {
@@ -633,6 +633,14 @@
           <li><a href="#xdrip" class="sidebar__link">xDrip+</a></li>
           <li><a href="#spike" class="sidebar__link">Spike (iOS)</a></li>
           <li><a href="#nightscout" class="sidebar__link">Nightscout</a></li>
+          <li><a href="#juggluco" class="sidebar__link">Juggluco</a></li>
+          <li><a href="#dexcom" class="sidebar__link">Dexcom</a></li>
+        </ul>
+      </div>
+      <div class="sidebar__section">
+        <span class="sidebar__label">Make it yours</span>
+        <ul class="sidebar__links">
+          <li><a href="#customise" class="sidebar__link">Fonts, colours and fields</a></li>
         </ul>
       </div>
       <div class="sidebar__section">
@@ -763,6 +771,23 @@
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
           </div>
+          <div class="app-card">
+            <div class="app-card__os">Android</div>
+            <div class="app-card__name">Juggluco</div>
+            <p class="app-card__desc">Reads Libre and other sensors directly. LoopFace reads glucose, trend and delta from its built-in web server.</p>
+            <a href="https://www.juggluco.nl/Juggluco/" target="_blank" rel="noreferrer" class="app-card__link">
+              juggluco.nl
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+          <div class="app-card">
+            <div class="app-card__os">Android &amp; iOS</div>
+            <div class="app-card__name">Dexcom</div>
+            <p class="app-card__desc">No extra app. LoopFace signs in to Dexcom's Share service with your Dexcom account and reads glucose and trend.</p>
+            <a href="#dexcom" class="app-card__link">
+              How to set it up
+            </a>
+          </div>
         </div>
 
         <div class="callout callout--info">
@@ -834,6 +859,8 @@
           <button class="source-tab" data-panel="xdrip" role="tab" aria-selected="false" aria-controls="cfg-xdrip">xDrip+</button>
           <button class="source-tab" data-panel="spike" role="tab" aria-selected="false" aria-controls="cfg-spike">Spike (iOS)</button>
           <button class="source-tab" data-panel="nightscout" role="tab" aria-selected="false" aria-controls="cfg-nightscout">Nightscout</button>
+          <button class="source-tab" data-panel="juggluco" role="tab" aria-selected="false" aria-controls="cfg-juggluco">Juggluco</button>
+          <button class="source-tab" data-panel="dexcom" role="tab" aria-selected="false" aria-controls="cfg-dexcom">Dexcom</button>
         </div>
 
         <!-- AAPS panel -->
@@ -869,6 +896,18 @@
                 </p>
               </div>
             </li>
+            <li class="instr-step">
+              <span class="instr-step__num">4</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Heart rate goes to AAPS (optional)</h3>
+                <p class="instr-step__copy">
+                  From LoopFace 2.0.3, each time the watch asks AAPS for readings it also sends your heart rate:
+                  the average of the last five minutes. AAPS stores it with your other data. Nothing else is sent,
+                  and it goes only to AAPS on your own phone. To stop it, turn off
+                  <strong>Send Heart Rate to AAPS</strong> in LoopFace's settings.
+                </p>
+              </div>
+            </li>
           </ol>
           <div class="verify-block">
             <div class="verify-block__label">
@@ -880,7 +919,7 @@
           </div>
           <div class="callout callout--info" style="margin-top:1rem;margin-bottom:0">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span><strong>IOB, COB and Basal Rate</strong> are available with AAPS and Spike. Nightscout also shows these if a looping system is writing to your site. All three are hidden when using xDrip+, which does not expose pump data. You can display basal rate as U/h instead of % — enable <strong>Show BR as U/h</strong> and enter your <strong>Base Basal Rate</strong> in settings.</span>
+            <span><strong>IOB, COB and Basal Rate</strong> are available with AAPS and Spike. Nightscout also shows these if a looping system is writing to your site. All three are hidden when using xDrip+, Juggluco or Dexcom, which do not expose pump data. You can display basal rate as U/h instead of % — enable <strong>Show BR as U/h</strong> and enter your <strong>Base Basal Rate</strong> in settings.</span>
           </div>
         </div>
 
@@ -1081,6 +1120,105 @@
             <span><strong>If you use a looping system (AAPS, OpenAPS) with Nightscout</strong>, IOB, COB and Basal Rate will be shown automatically — LoopFace fetches these from your site's <code>/api/v2/properties/iob,cob,basal</code> endpoint. CGM-only Nightscout users will see glucose, trend arrow, delta and the graph. Your phone must have an active internet connection to reach your Nightscout site.</span>
           </div>
         </div>
+
+        <!-- Juggluco panel -->
+        <span id="juggluco" style="display:block;height:0;visibility:hidden"></span>
+        <div id="cfg-juggluco" class="source-panel instr-panel" role="tabpanel" hidden>
+          <p class="docs-section-sub" style="margin:0 0 1rem;font-size:.9rem">Needs LoopFace 2.0.3 or newer.</p>
+          <ol class="instr-steps">
+            <li class="instr-step">
+              <span class="instr-step__num">1</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Open Juggluco on your Android phone</h3>
+              </div>
+            </li>
+            <li class="instr-step">
+              <span class="instr-step__num">2</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Turn on Juggluco's web server</h3>
+                <p class="instr-step__copy">In Juggluco, open the <strong>left menu → Settings → Exchange data → Web server</strong> and switch it on. Leave <strong>Local only</strong> ticked. It answers on port <code>17580</code>.</p>
+              </div>
+            </li>
+            <li class="instr-step">
+              <span class="instr-step__num">3</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Select Juggluco in LoopFace settings</h3>
+                <p class="instr-step__copy">In <strong>Garmin Connect → LoopFace → Settings → Data Source</strong>, select <strong>Juggluco</strong>. Leave <strong>Juggluco URL</strong> as it is.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="verify-block">
+            <div class="verify-block__label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Test your connection
+            </div>
+            <p class="verify-block__copy">Open your phone's browser and visit this URL. You should see JSON glucose data if the web server is running.</p>
+            <div class="code-block">http://127.0.0.1:17580/sgv.json?count=12</div>
+          </div>
+          <div class="callout callout--info" style="margin-top:1rem;margin-bottom:0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span><strong>Juggluco and xDrip+ use the same port.</strong> If xDrip+'s web server is on as well, turn one of the two off. The watch shows glucose, trend, delta and the graph; IOB, COB and basal rate are not available from Juggluco. The watch still updates about every 5 minutes, even when the sensor reports every minute.</span>
+          </div>
+        </div>
+
+        <!-- Dexcom panel -->
+        <span id="dexcom" style="display:block;height:0;visibility:hidden"></span>
+        <div id="cfg-dexcom" class="source-panel instr-panel" role="tabpanel" hidden>
+          <p class="docs-section-sub" style="margin:0 0 1rem;font-size:.9rem">Needs LoopFace 2.0.3 or newer.</p>
+          <ol class="instr-steps">
+            <li class="instr-step">
+              <span class="instr-step__num">1</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Turn on Share in the Dexcom app</h3>
+                <p class="instr-step__copy">On the phone that runs your sensor, open the Dexcom app, turn on <strong>Share</strong> and invite at least one follower. Dexcom only makes readings available once Share is on and has a follower.</p>
+              </div>
+            </li>
+            <li class="instr-step">
+              <span class="instr-step__num">2</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Select Dexcom in LoopFace settings</h3>
+                <p class="instr-step__copy">In <strong>Garmin Connect → LoopFace → Settings → Data Source</strong>, select <strong>Dexcom (Share)</strong>.</p>
+              </div>
+            </li>
+            <li class="instr-step">
+              <span class="instr-step__num">3</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Enter your Dexcom account</h3>
+                <p class="instr-step__copy">Fill in <strong>Dexcom User Name</strong> and <strong>Dexcom Password</strong>: the account of the person wearing the sensor, not a follower's. The user name is whatever you sign in to the Dexcom app with: a user name, an email address, or a phone number with its country code.</p>
+              </div>
+            </li>
+            <li class="instr-step">
+              <span class="instr-step__num">4</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Choose your region</h3>
+                <p class="instr-step__copy">Set <strong>Dexcom Region</strong> to <strong>United States</strong>, <strong>Outside the US</strong> or <strong>Japan</strong>, to match where your Dexcom account was created.</p>
+              </div>
+            </li>
+            <li class="instr-step">
+              <span class="instr-step__num">5</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Save and sync to your watch</h3>
+                <p class="instr-step__copy">Tap Save. Readings appear within about 5 minutes. Your phone needs an internet connection, since the readings come from Dexcom's servers.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="callout callout--info" style="margin-top:1rem;margin-bottom:0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span><strong>What happens to your password.</strong> It is kept in LoopFace's settings on your phone and watch, and is sent only to Dexcom, to sign in. It never goes to LoopFace's own server.</span>
+          </div>
+          <div class="callout callout--info" style="margin-top:1rem;margin-bottom:0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span><strong>Glucose only.</strong> Dexcom provides the reading and its trend. IOB, COB and basal rate are not available, so those fields stay hidden; you can put heart rate, steps or other fields there under <a href="#customise" style="color:var(--accent)">Make it yours</a>.</span>
+          </div>
+          <div class="callout callout--info" style="margin-top:1rem;margin-bottom:0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span><strong>If the watch shows &ldquo;Dexcom login?&rdquo;</strong> Dexcom refused the user name, password or region, or Share is not on. Check all three in LoopFace's settings. To keep your account from being locked, LoopFace waits 3 hours before trying the same details again; changing any of them makes it try at once.</span>
+          </div>
+          <div class="callout callout--info" style="margin-top:1rem;margin-bottom:0">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>LoopFace uses the same service as Dexcom's own Follow app. It is not an official Dexcom integration, and Dexcom could change it without notice.</span>
+          </div>
+        </div>
       </section>
 
       <!-- ── Step 4: Verify on watch ──────────────────────────────────── -->
@@ -1114,6 +1252,57 @@
               <p class="instr-step__copy">The watch face will show current glucose, trend arrow, delta, and a background graph. IOB, COB and basal rate are shown for AAPS, Spike, and Nightscout users with a connected looping system. xDrip+ shows glucose only.</p>
             </div>
           </li>
+        </ol>
+      </section>
+
+      <hr class="section-rule">
+
+      <!-- Make it yours -->
+      <section class="docs-section" id="customise">
+        <div class="docs-section-header">
+          <span class="docs-section-badge">&#9998;</span>
+          <h2 class="docs-section-title">Make It Yours</h2>
+        </div>
+        <p class="docs-section-sub">
+          From version 2.0 you choose how LoopFace looks. Every setting below is in
+          <strong>Garmin Connect → LoopFace → Settings</strong> on your phone, and most are also on the watch itself.
+        </p>
+        <ol class="instr-steps">
+          <li class="instr-step">
+              <span class="instr-step__num">1</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Fonts</h3>
+                <p class="instr-step__copy"><strong>Number Font</strong> sets the time, glucose and delta: twelve styles, or Garmin's built-in font. <strong>Text Font</strong> sets the small values and labels. Each is sized for your watch.</p>
+              </div>
+          </li>
+            <li class="instr-step">
+              <span class="instr-step__num">2</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Colours</h3>
+                <p class="instr-step__copy">Set the glucose colour for <strong>in range</strong>, <strong>high</strong> and <strong>low</strong>, the colours of the <strong>hours</strong> and <strong>minutes</strong>, and the colours of the <strong>values</strong>, <strong>labels</strong> and <strong>icons</strong>. &ldquo;Default&rdquo; keeps the face's own colour. Watches with a memory-in-pixel screen only offer colours that screen can show exactly.</p>
+              </div>
+            </li>
+            <li class="instr-step">
+              <span class="instr-step__num">3</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Data fields</h3>
+                <p class="instr-step__copy">The three fields at the top left, the one beside the time and the two at the bottom can each show something else, or nothing. The top three offer IOB, COB, basal rate, heart rate, pulse ox, stress, solar intensity, sunrise and sunset, VO2 max, calories and floors climbed.</p>
+              </div>
+            </li>
+            <li class="instr-step">
+              <span class="instr-step__num">4</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Graph</h3>
+                <p class="instr-step__copy">The graph marks your low and high limits. <strong>Graph Hour Marks</strong> adds the 1 hour and 2 hour marks under it. <strong>Show BG Graph</strong> hides the graph altogether.</p>
+              </div>
+            </li>
+            <li class="instr-step">
+              <span class="instr-step__num">5</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Changing settings on the watch</h3>
+                <p class="instr-step__copy">Open your watch's list of watch faces, select LoopFace and choose <strong>Customize</strong>. Fonts and colours are picked from a grid, so you see each one before choosing. Addresses, the Dexcom account and other typed settings are on the phone only. If there is no <strong>Customize</strong> after updating from an older version, see <a href="#troubleshooting" style="color:var(--accent)">Troubleshooting</a>.</p>
+              </div>
+            </li>
         </ol>
       </section>
 
@@ -1321,7 +1510,7 @@
     }
 
     // Sidebar active link on scroll
-    const sections = ["intro","step1","step2","step3","step4","aaps","xdrip","spike","nightscout","troubleshooting","disclaimer"];
+    const sections = ["intro","step1","step2","step3","step4","aaps","xdrip","spike","nightscout","juggluco","dexcom","customise","troubleshooting","disclaimer"];
     const observer = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) {

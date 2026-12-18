@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LoopFace — XDrip+/AAPS Watch Face for Garmin</title>
-  <meta name="description" content="A Garmin watch face for AndroidAPS, xDrip+, Spike and Nightscout users: live glucose, trend, IOB/COB/TBR and a background graph. Free to try for a week, then support development to unlock it.">
+  <title>LoopFace: Garmin CGM Watch Face for Dexcom, AAPS, xDrip+, Juggluco</title>
+  <meta name="description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to try for a week.">
   <meta name="theme-color" content="#0f1715">
   <link rel="icon" type="image/png" href="./assets/loopface-favicon.png">
   <link rel="apple-touch-icon" href="./assets/loopface-favicon.png">
@@ -16,16 +16,16 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://loopface.app/">
   <meta property="og:site_name" content="LoopFace">
-  <meta property="og:title" content="LoopFace — XDrip+/AAPS Watch Face for Garmin">
-  <meta property="og:description" content="A Garmin watch face for AndroidAPS, xDrip+, Spike and Nightscout users: live glucose, trend, IOB/COB/TBR and a background graph. Free to try for a week, then support development to unlock it.">
+  <meta property="og:title" content="LoopFace: Garmin CGM Watch Face for Dexcom, AAPS, xDrip+, Juggluco">
+  <meta property="og:description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to try for a week.">
   <meta property="og:image" content="https://loopface.app/assets/hero.jpg">
   <meta property="og:image:alt" content="LoopFace watch face on a Garmin watch">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LoopFace — XDrip+/AAPS Watch Face for Garmin">
-  <meta name="twitter:description" content="A Garmin watch face for AndroidAPS, xDrip+, Spike and Nightscout users: live glucose, trend, IOB/COB/TBR and a background graph. Free to try for a week, then support development to unlock it.">
+  <meta name="twitter:title" content="LoopFace: Garmin CGM Watch Face for Dexcom, AAPS, xDrip+, Juggluco">
+  <meta name="twitter:description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to try for a week.">
   <meta name="twitter:image" content="https://loopface.app/assets/hero.jpg">
   <meta name="twitter:image:alt" content="LoopFace watch face on a Garmin watch">
 
@@ -39,7 +39,16 @@
     "applicationCategory": "HealthApplication",
     "operatingSystem": "Garmin Connect IQ",
     "url": "https://loopface.app/",
-    "description": "A Garmin watch face for AndroidAPS, xDrip+, Spike and Nightscout users: live glucose, trend, IOB/COB/TBR and a background graph.",
+    "description": "A Garmin glucose (CGM) watch face that reads Dexcom Share, AndroidAPS, xDrip+, Juggluco, Spike and Nightscout: reading, trend, delta, graph, IOB, COB and basal rate.",
+    "keywords": "Garmin Dexcom watch face, Garmin CGM watch face, Garmin glucose watch face, Dexcom G6 Garmin, Dexcom G7 Garmin, Juggluco Garmin, Libre Garmin watch face, xDrip Garmin, AndroidAPS Garmin, Nightscout Garmin",
+    "featureList": [
+      "Dexcom glucose on Garmin through Dexcom Share",
+      "Libre and other sensors through Juggluco or xDrip+",
+      "AndroidAPS: glucose, IOB, COB and basal rate",
+      "Nightscout, including Loop, Trio and OpenAPS sites",
+      "Glucose graph with low and high limits",
+      "Choice of fonts and colours, set on the watch or phone"
+    ],
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "4.9",
@@ -78,6 +87,14 @@
       text-transform: uppercase; color: var(--accent);
     }
     .sister-app__links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+    /* Works with */
+    .works-with { margin: 3.5rem 0 0; }
+    .works-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem 1.25rem; }
+    .works-list li { display: grid; gap: .25rem; padding: 1rem 1.2rem; background: var(--surface-low); border: 1px solid var(--outline); border-radius: 1rem; }
+    .works-list a { color: var(--accent); font-size: 1.05rem; }
+    .works-list a:hover { text-decoration: underline; }
+    .works-list span { color: var(--muted); font-size: .93rem; line-height: 1.55; }
+    @media (max-width: 720px) { .works-list { grid-template-columns: 1fr; } }
     /* What's new in 2.0 */
     .whats-new { margin: 3.5rem 0 0; }
     .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
@@ -149,14 +166,14 @@
       </div>
 
       <div class="hero__content">
-        <span class="hero__eyebrow">XDrip+ &middot; AAPS &middot; Spike &middot; Nightscout &middot; Garmin watch face</span>
+        <span class="hero__eyebrow">Dexcom &middot; AAPS &middot; XDrip+ &middot; Juggluco &middot; Nightscout &middot; Garmin watch face</span>
         <h1 class="hero__title">
           Your glucose,
           <span>right where you glance</span>
         </h1>
         <p class="hero__copy">
           Built by a T1D, for the T1D community worldwide.           Live glucose, trend arrow, delta, IOB/COB/TBR and a graph — all around
-          a time-first design, in the fonts and colours you choose. Works with AndroidAPS, xDrip+, Spike and Nightscout.
+          a time-first design, in the fonts and colours you choose. Works with Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout.
           Nightscout users with a looping system now get IOB, COB and basal rate too.
         </p>
 
@@ -368,6 +385,21 @@
         </div>
       </section>
     </section>
+    <section class="works-with" aria-labelledby="works-title">
+      <div class="section-head">
+        <span class="section-eyebrow">Works with</span>
+        <h2 class="section-title" id="works-title">Your glucose source, on your Garmin</h2>
+      </div>
+      <ul class="works-list">
+        <li><a href="./docs/#dexcom"><strong>Dexcom</strong></a><span>G6, G7 and other Dexcom sensors with Share. LoopFace signs in to Dexcom Share, so no other app is needed.</span></li>
+        <li><a href="./docs/#juggluco"><strong>Juggluco</strong></a><span>Libre and other sensors on Android, read from Juggluco's built-in web server.</span></li>
+        <li><a href="./docs/#xdrip"><strong>xDrip+</strong></a><span>Any sensor xDrip+ supports, including Dexcom, Libre and CareLink followers.</span></li>
+        <li><a href="./docs/#aaps"><strong>AndroidAPS</strong></a><span>Glucose with IOB, COB and basal rate from your loop.</span></li>
+        <li><a href="./docs/#nightscout"><strong>Nightscout</strong></a><span>Your own site, including Loop, Trio and OpenAPS, with IOB, COB and basal rate when a loop writes them.</span></li>
+        <li><a href="./docs/#spike"><strong>Spike</strong></a><span>On iPhone, with IOB and COB.</span></li>
+      </ul>
+    </section>
+
     <section class="whats-new" aria-labelledby="new-title">
       <div class="section-head">
         <span class="section-eyebrow">New in version 2.0</span>
