@@ -2255,13 +2255,14 @@ font[style*="background-color"] {
     text-decoration: underline;
 }
 .reviews__grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
+    display: block;
+    columns: 3 18rem;
+    column-gap: 1.25rem;
     margin-top: 1.5rem;
 }
 .review-card {
-    margin: 0;
+    margin: 0 0 1.25rem;
+    break-inside: avoid;
     padding: 1.6rem 1.7rem;
     background: var(--surface-low);
     border: 1px solid var(--outline);
@@ -2298,4 +2299,7 @@ font[style*="background-color"] {
     .reviews__grid {
         grid-template-columns: 1fr;
     }
+}
+@media (max-width: 720px) {
+    .reviews__grid { columns: 1; }
 }
