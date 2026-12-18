@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LoopFace Setup Guide: Dexcom, Juggluco, AAPS and xDrip+ on Garmin</title>
+  <title>LoopFace Setup Guide: Connect Your CGM to Garmin</title>
   <meta name="description" content="Step-by-step setup for LoopFace on a Garmin watch: connect Dexcom (Share), Juggluco, AndroidAPS, xDrip+, Spike or Nightscout, then choose your fonts and colours.">
   <meta name="theme-color" content="#0f1715">
   <link rel="icon" type="image/png" href="../assets/loopface-favicon.png">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://loopface.app/docs/">
   <meta property="og:site_name" content="LoopFace">
-  <meta property="og:title" content="LoopFace Setup Guide: Dexcom, Juggluco, AAPS and xDrip+ on Garmin">
+  <meta property="og:title" content="LoopFace Setup Guide: Connect Your CGM to Garmin">
   <meta property="og:description" content="Step-by-step setup for LoopFace on a Garmin watch: connect Dexcom (Share), Juggluco, AndroidAPS, xDrip+, Spike or Nightscout, then choose your fonts and colours.">
   <meta property="og:image" content="https://loopface.app/assets/hero.jpg">
   <meta property="og:image:alt" content="LoopFace watch face on a Garmin watch">
@@ -23,7 +23,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LoopFace Setup Guide: Dexcom, Juggluco, AAPS and xDrip+ on Garmin">
+  <meta name="twitter:title" content="LoopFace Setup Guide: Connect Your CGM to Garmin">
   <meta name="twitter:description" content="Step-by-step setup for LoopFace on a Garmin watch: connect Dexcom (Share), Juggluco, AndroidAPS, xDrip+, Spike or Nightscout, then choose your fonts and colours.">
   <meta name="twitter:image" content="https://loopface.app/assets/hero.jpg">
   <meta name="twitter:image:alt" content="LoopFace watch face on a Garmin watch">
@@ -33,7 +33,7 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "LoopFace setup: Dexcom, Juggluco, AndroidAPS, xDrip+, Spike and Nightscout on Garmin",
+    "headline": "LoopFace setup: connect your CGM data to a Garmin watch",
     "description": "Step-by-step setup for LoopFace on a Garmin watch: connect Dexcom (Share), Juggluco, AndroidAPS, xDrip+, Spike or Nightscout, then choose your fonts and colours.",
     "url": "https://loopface.app/docs/",
     "inLanguage": "en-US",
@@ -1216,7 +1216,7 @@
           </div>
           <div class="callout callout--info" style="margin-top:1rem;margin-bottom:0">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span>LoopFace uses the same service as Dexcom's own Follow app. It is not an official Dexcom integration, and Dexcom could change it without notice.</span>
+            <span>LoopFace uses the same service as Dexcom's own Follow app. It is not an official Dexcom integration, and Dexcom could change it without notice. Dexcom is a trademark of Dexcom, Inc.; LoopFace is not affiliated with or endorsed by Dexcom.</span>
           </div>
         </div>
       </section>
@@ -1298,6 +1298,13 @@
             </li>
             <li class="instr-step">
               <span class="instr-step__num">5</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">12-hour or 24-hour time</h3>
+                <p class="instr-step__copy">LoopFace follows your watch's own time format, so there is no setting for it in LoopFace. Change it on the watch under <strong>Settings → System → Time → Time Format</strong> (on some watches <strong>Settings → System → Time Format</strong>), or in Garmin Connect in your device's <strong>System</strong> settings.</p>
+              </div>
+            </li>
+            <li class="instr-step">
+              <span class="instr-step__num">6</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Changing settings on the watch</h3>
                 <p class="instr-step__copy">Open your watch's list of watch faces, select LoopFace and choose <strong>Customize</strong>. Fonts and colours are picked from a grid, so you see each one before choosing. Addresses, the Dexcom account and other typed settings are on the phone only. If there is no <strong>Customize</strong> after updating from an older version, see <a href="#troubleshooting" style="color:var(--accent)">Troubleshooting</a>.</p>
