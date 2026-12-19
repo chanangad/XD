@@ -153,6 +153,7 @@
     <a href="./" class="topbar__brand notranslate" translate="no">LoopFace</a>
     <nav class="topbar__nav">
       <a href="./docs/" class="topbar__nav-link">Setup Guide</a>
+      <a href="./support/" class="topbar__nav-link" data-coffee>Buy me a coffee &#9749;</a>
     </nav>
     <div class="topbar__lang" data-lang-picker></div>
   </header>
@@ -733,7 +734,7 @@
       });
       document.getElementById("coffee-close").addEventListener("click", () => dialog.close());
       dialog.addEventListener("click", (event) => { if (event.target === dialog) { dialog.close(); } });
-      if (preview) { dialog.showModal(); }
+      if (preview || query("coffee") === "open") { dialog.showModal(); }
       const PRICE = 3;   // US dollars a coffee
       const slider = document.getElementById("coffee-slider");
       const custom = document.getElementById("coffee-custom");
