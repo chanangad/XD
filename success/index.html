@@ -128,17 +128,6 @@
         return;
       }
 
-      // Activated for $0 on the support page: there was no checkout to confirm.
-      if (query("free") === "1" && claimCode) {
-        const unlocked = await pollLicensePaid(claimCode);
-        if (unlocked) {
-          setMessage("You're all set", "Return to the watch face \u2014 it picks this up by itself within a few minutes once it next syncs. If LoopFace earns its place on your wrist, you can support it any time from the LoopFace page.", "No payment was made.", "ok");
-        } else {
-          setMessage("Not confirmed yet", "We could not confirm it just now. Please go back and try again.", "No payment was made.", "warn");
-        }
-        return;
-      }
-
       // Dodo Payments: confirm against backend state via the webhook.
       if (dodoPaymentId || claimCode) {
         if (dodoStatus && dodoStatus !== "succeeded") {

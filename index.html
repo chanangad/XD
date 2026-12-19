@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LoopFace: Garmin CGM Watch Face for AAPS, xDrip+, Juggluco</title>
-  <meta name="description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to use, supported by the people who use it.">
+  <meta name="description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to try for a week.">
   <meta name="theme-color" content="#0f1715">
   <link rel="icon" type="image/png" href="./assets/loopface-favicon.png">
   <link rel="apple-touch-icon" href="./assets/loopface-favicon.png">
@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://loopface.app/">
   <meta property="og:site_name" content="LoopFace">
   <meta property="og:title" content="LoopFace: Garmin CGM Watch Face for AAPS, xDrip+, Juggluco">
-  <meta property="og:description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to use, supported by the people who use it.">
+  <meta property="og:description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to try for a week.">
   <meta property="og:image" content="https://loopface.app/assets/hero.jpg">
   <meta property="og:image:alt" content="LoopFace watch face on a Garmin watch">
   <meta property="og:locale" content="en_US">
@@ -25,7 +25,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LoopFace: Garmin CGM Watch Face for AAPS, xDrip+, Juggluco">
-  <meta name="twitter:description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to use, supported by the people who use it.">
+  <meta name="twitter:description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to try for a week.">
   <meta name="twitter:image" content="https://loopface.app/assets/hero.jpg">
   <meta name="twitter:image:alt" content="LoopFace watch face on a Garmin watch">
 
@@ -55,11 +55,16 @@
       "bestRating": "5",
       "ratingCount": "38"
     },
-    "isAccessibleForFree": true,
     "offers": {
       "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+      "price": "1.00",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": "1.00",
+        "maxPrice": "7.99",
+        "priceCurrency": "USD"
+      }
     },
     "screenshot": "https://loopface.app/assets/hero.jpg"
   }
@@ -195,8 +200,8 @@
     <section class="panel" id="license">
       <h2 class="panel__title">Support the project</h2>
       <p class="page-copy panel__intro">
-        Enter the claim code shown on your watch and choose whatever feels fair to you,
-        even nothing. Your unlock is tied to that code and syncs back to the watch within a few
+        Enter the claim code shown on your watch, pay whatever feels fair to you,
+        and check out. Your unlock is tied to that code and syncs back to the watch within a few
         minutes.
       </p>
       <p class="page-copy panel__intro" id="support-again-note" hidden>
@@ -304,7 +309,6 @@
               <div class="field">
                 <label for="unlock-amount-select">Support amount</label>
                 <select id="unlock-amount-select" name="amount-preset">
-                  <option value="0">$0</option>
                   <option value="1">$1</option>
                   <option value="3">$3</option>
                   <option value="5" selected>$5</option>
@@ -318,15 +322,15 @@
                 <label for="unlock-amount-custom">Custom amount (USD)</label>
                 <div class="prefix-input">
                   <span class="prefix-input__prefix" aria-hidden="true">$</span>
-                  <input id="unlock-amount-custom" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="5.00">
+                  <input id="unlock-amount-custom" name="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="1.00">
                 </div>
               </div>
             </div>
-            <p class="hint-copy">Any amount works, including $0. LoopFace keeps working either way; support is what keeps it updated.</p>
+            <p class="hint-copy">You can increase or decrease the amount.</p>
           </form>
 
           <div class="payment-stack">
-            <p class="payment-method-label" id="payment-method-label">Pay with</p>
+            <p class="payment-method-label">Pay with</p>
             <div class="payment-group" id="payment-group-intl">
               <div class="payment-group__buttons">
                 <!-- International Razorpay + PayPal disabled — international uses Dodo only.
@@ -650,21 +654,6 @@
       return Number.parseFloat(amountSelect.value);
     }
 
-    // At $0 there is nothing to pay with: the buttons become a plain "Activate".
-    const PAY_LABELS = { "dodo-button": "Card or Wallet", "razorpay-inr-button": "Pay with Razorpay" };
-    function showPayOrUnlock() {
-      const free = resolveAmount() === 0;
-      document.getElementById("payment-method-label").textContent = free ? "No payment needed" : "Pay with";
-      Object.keys(PAY_LABELS).forEach((id) => {
-        document.getElementById(id).textContent = free ? "Activate LoopFace" : PAY_LABELS[id];
-      });
-      // The state is only for a GST invoice, and $0 has none.
-      const stateRow = document.getElementById("unlock-state-row");
-      if (stateRow && isIndia) { stateRow.hidden = free; }
-    }
-    amountSelect.addEventListener("change", showPayOrUnlock);
-    amountCustomInput.addEventListener("input", showPayOrUnlock);
-
     amountSelect.addEventListener("change", () => {
       const custom = isCustomAmount();
       amountCustomField.hidden = !custom;
@@ -690,24 +679,17 @@
       // Place of supply — decides CGST+SGST vs IGST on the GST invoice, so it
       // is required for INR checkouts only.
       const stateCode = (document.getElementById("unlock-state") || {}).value || "";
-      if (amount !== 0 && provider === "razorpay" && (currency || "USD") === "INR" && !stateCode) {
+      if (provider === "razorpay" && (currency || "USD") === "INR" && !stateCode) {
         setPanelStatus(unlockStatus, "Select your state — it's required on your GST invoice.", "warn");
         return;
       }
-      // $0 is a choice like any other: no checkout, the licence is simply marked paid.
-      if (!Number.isFinite(amount) || amount < 0 || (amount > 0 && amount < MIN_AMOUNT_USD)) {
-        setPanelStatus(unlockStatus, `Enter 0, or $${MIN_AMOUNT_USD.toFixed(2)} or more.`, "warn");
+      if (!Number.isFinite(amount) || amount < MIN_AMOUNT_USD) {
+        setPanelStatus(unlockStatus, `Enter an amount of at least $${MIN_AMOUNT_USD.toFixed(2)}.`, "warn");
         return;
       }
       const payload = { claimCode, email, name, amount: amount.toFixed(2) };
 
       try {
-        if (amount === 0) {
-          setPanelStatus(unlockStatus, "Activating\u2026");
-          await postJson("/api/license/free", { claimCode, email, name });
-          window.location.href = `./success/?code=${encodeURIComponent(claimCode)}&free=1`;
-          return;
-        }
         if (provider === "paypal") {
           setPanelStatus(unlockStatus, "Creating PayPal checkout\u2026");
           const data = await postJson("/api/paypal/create-order", payload);
