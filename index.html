@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LoopFace: Garmin CGM Watch Face for AAPS, xDrip+, Juggluco</title>
-  <meta name="description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to try for a week.">
+  <meta name="description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to use, supported by the people who use it.">
   <meta name="theme-color" content="#0f1715">
   <link rel="icon" type="image/png" href="./assets/loopface-favicon.png">
   <link rel="apple-touch-icon" href="./assets/loopface-favicon.png">
@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://loopface.app/">
   <meta property="og:site_name" content="LoopFace">
   <meta property="og:title" content="LoopFace: Garmin CGM Watch Face for AAPS, xDrip+, Juggluco">
-  <meta property="og:description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to try for a week.">
+  <meta property="og:description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to use, supported by the people who use it.">
   <meta property="og:image" content="https://loopface.app/assets/hero.jpg">
   <meta property="og:image:alt" content="LoopFace watch face on a Garmin watch">
   <meta property="og:locale" content="en_US">
@@ -25,7 +25,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LoopFace: Garmin CGM Watch Face for AAPS, xDrip+, Juggluco">
-  <meta name="twitter:description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to try for a week.">
+  <meta name="twitter:description" content="See your glucose on a Garmin watch. LoopFace reads Dexcom (Share), AndroidAPS, xDrip+, Juggluco, Spike and Nightscout. Free to use, supported by the people who use it.">
   <meta name="twitter:image" content="https://loopface.app/assets/hero.jpg">
   <meta name="twitter:image:alt" content="LoopFace watch face on a Garmin watch">
 
@@ -55,16 +55,11 @@
       "bestRating": "5",
       "ratingCount": "38"
     },
+    "isAccessibleForFree": true,
     "offers": {
       "@type": "Offer",
-      "price": "1.00",
-      "priceCurrency": "USD",
-      "priceSpecification": {
-        "@type": "PriceSpecification",
-        "minPrice": "1.00",
-        "maxPrice": "7.99",
-        "priceCurrency": "USD"
-      }
+      "price": "0",
+      "priceCurrency": "USD"
     },
     "screenshot": "https://loopface.app/assets/hero.jpg"
   }
@@ -73,7 +68,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <style>
     /* Beautiful Sugar, the sister face (added 2026-12-16) */
     .sister-app {
@@ -131,6 +126,9 @@
     .coffee-pick__money { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .7rem; background: var(--surface-low); border: 1px solid var(--outline); border-radius: .7rem; color: var(--ink); font-weight: 700; }
     .coffee-pick__money:focus-within { border-color: var(--accent); }
     .coffee-pick__money input { width: 5.2rem; background: none; border: 0; outline: none; color: var(--ink); font-family: inherit; font-size: 1rem; font-weight: 700; text-align: right; }
+    .coffee-pick__state { max-width: 11.5rem; padding: .4rem .6rem; background: var(--surface-low); border: 1px solid var(--outline); border-radius: .6rem; color: var(--ink); font-family: inherit; font-size: .9rem; }
+    .coffee-pick__state:focus { outline: none; border-color: var(--accent); }
+    .coffee-pick__custom small { font-size: .8rem; }
     .coffee-pick__error { margin: 0; color: var(--alert); font-size: .85rem; }
     .coffee-pick__go { width: 100%; min-height: 3rem; margin-top: .3rem; }
     .coffee-dialog__foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.1rem; }
@@ -197,8 +195,8 @@
     <section class="panel" id="license">
       <h2 class="panel__title">Support the project</h2>
       <p class="page-copy panel__intro">
-        Enter the claim code shown on your watch, pay whatever feels fair to you,
-        and check out. Your unlock is tied to that code and syncs back to the watch within a few
+        Enter the claim code shown on your watch and choose whatever feels fair to you,
+        even nothing. Your unlock is tied to that code and syncs back to the watch within a few
         minutes.
       </p>
       <p class="page-copy panel__intro" id="support-again-note" hidden>
@@ -306,6 +304,7 @@
               <div class="field">
                 <label for="unlock-amount-select">Support amount</label>
                 <select id="unlock-amount-select" name="amount-preset">
+                  <option value="0">$0</option>
                   <option value="1">$1</option>
                   <option value="3">$3</option>
                   <option value="5" selected>$5</option>
@@ -319,15 +318,15 @@
                 <label for="unlock-amount-custom">Custom amount (USD)</label>
                 <div class="prefix-input">
                   <span class="prefix-input__prefix" aria-hidden="true">$</span>
-                  <input id="unlock-amount-custom" name="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="1.00">
+                  <input id="unlock-amount-custom" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="5.00">
                 </div>
               </div>
             </div>
-            <p class="hint-copy">You can increase or decrease the amount.</p>
+            <p class="hint-copy">Any amount works, including $0. LoopFace keeps working either way; support is what keeps it updated.</p>
           </form>
 
           <div class="payment-stack">
-            <p class="payment-method-label">Pay with</p>
+            <p class="payment-method-label" id="payment-method-label">Pay with</p>
             <div class="payment-group" id="payment-group-intl">
               <div class="payment-group__buttons">
                 <!-- International Razorpay + PayPal disabled — international uses Dodo only.
@@ -530,13 +529,17 @@
       <input type="range" class="coffee-pick__slider" id="coffee-slider" min="1" max="10" step="1" value="1" aria-label="Number of coffees">
       <label class="coffee-pick__custom" for="coffee-custom">
         <span>Or your own amount</span>
-        <span class="coffee-pick__money"><span class="notranslate" translate="no" aria-hidden="true">$</span><input type="number" id="coffee-custom" inputmode="decimal" min="1" max="500" step="0.5" placeholder="e.g. 20" autocomplete="off"></span>
+        <span class="coffee-pick__money"><span class="notranslate" translate="no" aria-hidden="true" id="coffee-symbol">$</span><input type="number" id="coffee-custom" inputmode="decimal" min="1" max="500" step="0.5" placeholder="e.g. 20" autocomplete="off"></span>
+      </label>
+      <label class="coffee-pick__custom" for="coffee-state" id="coffee-state-row" hidden>
+        <span>Your state <small>(for the GST invoice)</small></span>
+        <select id="coffee-state" class="coffee-pick__state"></select>
       </label>
       <p class="coffee-pick__error" id="coffee-error" hidden>Enter an amount between $1 and $500.</p>
       <button type="button" class="btn btn--primary coffee-pick__go" id="coffee-go">Continue to checkout</button>
     </div>
     <div class="coffee-dialog__foot">
-      <p class="coffee-dialog__small">Payment is handled by Dodo Payments. No claim code needed.</p>
+      <p class="coffee-dialog__small" id="coffee-provider">Payment is handled by Dodo Payments. No claim code needed.</p>
       <button type="button" class="coffee-dialog__close" id="coffee-close">Not now</button>
     </div>
   </dialog>
@@ -647,6 +650,21 @@
       return Number.parseFloat(amountSelect.value);
     }
 
+    // At $0 there is nothing to pay with: the buttons become a plain "Activate".
+    const PAY_LABELS = { "dodo-button": "Card or Wallet", "razorpay-inr-button": "Pay with Razorpay" };
+    function showPayOrUnlock() {
+      const free = resolveAmount() === 0;
+      document.getElementById("payment-method-label").textContent = free ? "No payment needed" : "Pay with";
+      Object.keys(PAY_LABELS).forEach((id) => {
+        document.getElementById(id).textContent = free ? "Activate LoopFace" : PAY_LABELS[id];
+      });
+      // The state is only for a GST invoice, and $0 has none.
+      const stateRow = document.getElementById("unlock-state-row");
+      if (stateRow && isIndia) { stateRow.hidden = free; }
+    }
+    amountSelect.addEventListener("change", showPayOrUnlock);
+    amountCustomInput.addEventListener("input", showPayOrUnlock);
+
     amountSelect.addEventListener("change", () => {
       const custom = isCustomAmount();
       amountCustomField.hidden = !custom;
@@ -672,17 +690,24 @@
       // Place of supply — decides CGST+SGST vs IGST on the GST invoice, so it
       // is required for INR checkouts only.
       const stateCode = (document.getElementById("unlock-state") || {}).value || "";
-      if (provider === "razorpay" && (currency || "USD") === "INR" && !stateCode) {
+      if (amount !== 0 && provider === "razorpay" && (currency || "USD") === "INR" && !stateCode) {
         setPanelStatus(unlockStatus, "Select your state — it's required on your GST invoice.", "warn");
         return;
       }
-      if (!Number.isFinite(amount) || amount < MIN_AMOUNT_USD) {
-        setPanelStatus(unlockStatus, `Enter an amount of at least $${MIN_AMOUNT_USD.toFixed(2)}.`, "warn");
+      // $0 is a choice like any other: no checkout, the licence is simply marked paid.
+      if (!Number.isFinite(amount) || amount < 0 || (amount > 0 && amount < MIN_AMOUNT_USD)) {
+        setPanelStatus(unlockStatus, `Enter 0, or $${MIN_AMOUNT_USD.toFixed(2)} or more.`, "warn");
         return;
       }
       const payload = { claimCode, email, name, amount: amount.toFixed(2) };
 
       try {
+        if (amount === 0) {
+          setPanelStatus(unlockStatus, "Activating\u2026");
+          await postJson("/api/license/free", { claimCode, email, name });
+          window.location.href = `./success/?code=${encodeURIComponent(claimCode)}&free=1`;
+          return;
+        }
         if (provider === "paypal") {
           setPanelStatus(unlockStatus, "Creating PayPal checkout\u2026");
           const data = await postJson("/api/paypal/create-order", payload);
@@ -721,55 +746,87 @@
       }
     })();
 
-    // Buy me a coffee. Outside India: pick an amount, then Dodo's own checkout for
-    // the pay-what-you-want product, with the amount set. No claim code: the
-    // licence is not touched. India keeps the support form (Razorpay, GST invoice).
+    // Buy me a coffee: pick an amount, then a hosted checkout. No claim code: the
+    // licence is not touched. Outside India it is Dodo's own checkout for the
+    // pay-what-you-want product, in dollars. In India it is a Razorpay payment
+    // link in rupees, made by the worker; the state is asked for the GST invoice.
     (function() {
       const dialog = document.getElementById("coffee-dialog");
-      const preview = query("coffee") === "1";   // lets the picker be seen from India too
-      if ((isIndia && !preview) || !dialog || typeof dialog.showModal !== "function") { return; }
+      if (!dialog || typeof dialog.showModal !== "function") { return; }
+      const preview = query("coffee") === "1";   // shows the dollar picker from India too
+      const rupees = isIndia && !preview;
       const DODO_COFFEE_URL = "https://checkout.dodopayments.com/buy/pdt_0NgFWV3R31OyJLvP2iX6d";
+      const C = rupees
+        ? { symbol: "\u20B9", price: 200, min: 50, max: 50000, step: "10", placeholder: "e.g. 500" }
+        : { symbol: "$", price: 3, min: 1, max: 500, step: "0.5", placeholder: "e.g. 20" };
+      const money = (amount) => C.symbol + (rupees ? amount.toLocaleString("en-IN") : amount);
       document.querySelectorAll("[data-coffee]").forEach((link) => {
         link.addEventListener("click", (event) => { event.preventDefault(); dialog.showModal(); });
       });
       document.getElementById("coffee-close").addEventListener("click", () => dialog.close());
       dialog.addEventListener("click", (event) => { if (event.target === dialog) { dialog.close(); } });
-      if (preview || query("coffee") === "open") { dialog.showModal(); }
-      const PRICE = 3;   // US dollars a coffee
       const slider = document.getElementById("coffee-slider");
       const custom = document.getElementById("coffee-custom");
       const error = document.getElementById("coffee-error");
+      const go = document.getElementById("coffee-go");
+      const state = document.getElementById("coffee-state");
+      custom.min = C.min; custom.max = C.max; custom.step = C.step; custom.placeholder = C.placeholder;
+      document.getElementById("coffee-symbol").textContent = C.symbol;
+      if (rupees) {
+        // The same list of states as the unlock form.
+        state.innerHTML = document.getElementById("unlock-state").innerHTML;
+        document.getElementById("coffee-state-row").hidden = false;
+        document.getElementById("coffee-provider").textContent = "Payment is handled by Razorpay. No claim code needed.";
+      }
+      function fail(message) { error.textContent = message; error.hidden = false; }
       // The amount to charge: the typed one when there is one, else the slider's.
-      // null when what was typed is not an amount from $1 to $500.
+      // null when what was typed is not an amount within the limits.
       function chosenAmount() {
         const typed = custom.value.trim();
-        if (typed === "") { return Number(slider.value) * PRICE; }
+        if (typed === "") { return Number(slider.value) * C.price; }
         const amount = Math.round(Number(typed) * 100) / 100;
-        return (Number.isFinite(amount) && amount >= 1 && amount <= 500) ? amount : null;
+        return (Number.isFinite(amount) && amount >= C.min && amount <= C.max) ? amount : null;
       }
       function showPick() {
         const amount = chosenAmount();
         const typed = custom.value.trim() !== "";
-        const cups = typed ? Math.max(1, Math.min(10, Math.round((amount || 0) / PRICE))) : Number(slider.value);
+        const cups = typed ? Math.max(1, Math.min(10, Math.round((amount || 0) / C.price))) : Number(slider.value);
         document.getElementById("coffee-cups").textContent = "\u2615".repeat(cups);
         document.getElementById("coffee-count").textContent = typed ? "Your amount" : (cups === 1 ? "1 coffee" : `${cups} coffees`);
-        document.getElementById("coffee-amount").textContent = amount === null ? "$" : `$${amount}`;
+        document.getElementById("coffee-amount").textContent = amount === null ? C.symbol : money(amount);
         error.hidden = true;
       }
       slider.addEventListener("input", () => { custom.value = ""; showPick(); });
       custom.addEventListener("input", showPick);
+      state.addEventListener("change", () => { error.hidden = true; });
       showPick();
-      document.getElementById("coffee-go").addEventListener("click", () => {
+      if (preview || query("coffee") === "open") { dialog.showModal(); }
+      go.addEventListener("click", async () => {
         const amount = chosenAmount();
-        if (amount === null) { error.hidden = false; custom.focus(); return; }
-        const params = new URLSearchParams({
-          quantity: "1",
-          paymentAmount: String(amount),
-          redirect_url: "https://loopface.app/thanks/",
-          metadata_kind: "coffee",
-          metadata_app_name: "XDrip+/AAPS Watch Face"
-        });
-        window.location.href = `${DODO_COFFEE_URL}?${params.toString()}`;
+        if (amount === null) { fail(`Enter an amount between ${money(C.min)} and ${money(C.max)}.`); custom.focus(); return; }
+        if (!rupees) {
+          const params = new URLSearchParams({
+            quantity: "1",
+            paymentAmount: String(amount),
+            redirect_url: "https://loopface.app/thanks/",
+            metadata_kind: "coffee",
+            metadata_app_name: "XDrip+/AAPS Watch Face"
+          });
+          window.location.href = `${DODO_COFFEE_URL}?${params.toString()}`;
+          return;
+        }
+        if (!state.value) { fail("Select your state: it goes on the GST invoice."); state.focus(); return; }
+        go.disabled = true;
+        go.textContent = "Opening Razorpay\u2026";
+        try {
+          const data = await postJson("/api/razorpay/create-coffee-link", { amountInr: amount, stateCode: state.value });
+          if (!data || !data.shortUrl) { throw new Error("The checkout link was not returned. Please try again."); }
+          window.location.href = data.shortUrl;
+        } catch (err) {
+          go.disabled = false;
+          go.textContent = "Continue to checkout";
+          fail(err.message);
+        }
       });
     })();
 

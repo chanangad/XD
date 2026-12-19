@@ -29,8 +29,11 @@
 
   <script>
     // Dodo adds status to the return address. Anything but a success gets a plain note.
-    const status = new URLSearchParams(window.location.search).get("status");
-    if (status && status !== "succeeded") {
+    // Razorpay adds razorpay_payment_link_status ("paid" when it went through).
+    const returned = new URLSearchParams(window.location.search);
+    const status = returned.get("status");
+    const linkStatus = returned.get("razorpay_payment_link_status");
+    if ((status && status !== "succeeded") || (linkStatus && linkStatus !== "paid")) {
       document.getElementById("thanks-title").textContent = "No payment was made";
       document.getElementById("thanks-copy").textContent = "The checkout did not complete, so nothing was charged. You can try again from the LoopFace page.";
     }
