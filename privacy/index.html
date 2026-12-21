@@ -31,7 +31,7 @@
       <section class="manual-chapter">
         <p class="manual-chapter__eyebrow">Chan Digital</p>
         <h2 class="manual-chapter__title">Privacy Policy</h2>
-        <p class="manual-chapter__lede">Last updated: July 2026</p>
+        <p class="manual-chapter__lede">Last updated: December 2026</p>
 
         <div class="manual-section">
           <p>LoopFace is built and maintained by <strong>Chan Digital</strong>. We collect the minimum data needed to operate the app and nothing more.</p>
@@ -49,7 +49,7 @@
         <div class="manual-section">
           <h3 class="manual-section__title">What we don't collect</h3>
           <p>LoopFace reads glucose data (from Dexcom Share, Nightscout, xDrip+, Juggluco, Spike or AAPS, per your own configuration) only to display it on your watch face — this data is never uploaded to or stored on our servers. We don't collect health data, device identifiers, advertising IDs, or analytics.</p>
-          <p><strong>Dexcom.</strong> If you choose Dexcom as your data source, the Dexcom user name and password you enter are kept in LoopFace's settings on your phone and watch, and are sent only to Dexcom's Share service, to sign in and read your glucose. They are never sent to Chan Digital.</p>
+          <p><strong>Dexcom.</strong> If you choose Dexcom as your data source, the Dexcom user name and password you enter are kept in LoopFace's settings on your phone and watch. From version 2.0.6, to sign in, the watch sends them through our server (on Cloudflare) to Dexcom's Share service, because Garmin watches cannot read Dexcom's sign-in reply directly. Our server passes them on and hands the watch the session Dexcom returns; it does not store or log your user name, password or session. Your glucose readings then go straight from Dexcom to your watch and do not pass through our server.</p>
           <p><strong>Heart rate to AAPS.</strong> If you use AAPS, LoopFace sends your watch's recent average heart rate to AAPS on your own phone, with each request for readings. It goes nowhere else, and you can turn it off with the <em>Send Heart Rate to AAPS</em> setting.</p>
         </div>
 
