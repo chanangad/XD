@@ -228,6 +228,35 @@ font[style*="background-color"] {
     box-shadow: none !important;
 }
 
+/* Hebrew: Google translates the words but leaves the page left to right.
+   Running text reads right to left; the layout, images, watch screens and
+   anything shielded from translation (names, settings, addresses) keep
+   their own direction. */
+html.translated-rtl :is(.page-shell, .docs-main) :is(p, li, h1, h2, h3, h4, summary, dd, dt, figcaption) {
+    direction: rtl;
+    text-align: right;
+}
+
+html.translated-rtl :is(.page-shell, .docs-main) .notranslate {
+    unicode-bidi: isolate;
+}
+
+/* Google wraps each translated piece in <font dir="auto">, which takes its
+   direction from its first letter: a piece starting with "Garmin" ran left
+   to right inside a Hebrew sentence ("Garminשלך"). Let the paragraph decide. */
+html.translated-rtl font[dir="auto"] {
+    unicode-bidi: normal !important;
+}
+
+/* A translated heading can be one word wider than a phone; let the browser
+   hyphenate it (Google sets <html lang>) or break it rather than push the
+   page sideways. English pages never get these classes. */
+html.translated-ltr :is(h1, h2, h3, h4),
+html.translated-rtl :is(h1, h2, h3, h4) {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+}
+
 .topbar__tab {
     display: inline-flex;
     align-items: center;

@@ -52,7 +52,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=6">
 
   <style>
     /* ─── Layout shell ───────────────────────────────────────────────── */
@@ -608,7 +608,7 @@
     <a href="../" class="topbar__brand notranslate" translate="no">LoopFace</a>
     <nav class="topbar__nav">
       <a href="../docs/" class="topbar__nav-link topbar__nav-link--active">Setup Guide</a>
-      <a href="../?support=1&amp;coffee=open#license" class="topbar__nav-link">Buy me a coffee &#9749;</a>
+      <a href="../?coffee=open" class="topbar__nav-link">Buy me a coffee &#9749;</a>
     </nav>
     <div class="topbar__lang" data-lang-picker></div>
   </header>
@@ -676,9 +676,9 @@
         <span class="docs-eyebrow">Documentation</span>
         <h1 class="docs-title">Set Up LoopFace on Your Garmin</h1>
         <p class="docs-subtitle">
-          Connect your CGM data to your Garmin watch using Dexcom (Share), AAPS (Android), xDrip+ (Android),
-          Juggluco (Android), Spike (iOS) or Nightscout. AAPS, xDrip+, Juggluco and Spike work without internet:
-          data flows from your phone over Bluetooth. Dexcom and Nightscout need your phone to be online.
+          Get your CGM readings on your Garmin watch. On Android, LoopFace reads AAPS, xDrip+ or Juggluco;
+          on iPhone, Spike. These work without internet: your phone sends the data over Bluetooth.
+          Dexcom (Share) and Nightscout also work, and need your phone to be online.
         </p>
       </header>
 
@@ -897,8 +897,8 @@
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Select AAPS in LoopFace settings</h3>
                 <p class="instr-step__copy">
-                  In <strong>Garmin Connect → My Device → Watch Faces → LoopFace → Settings</strong>,
-                  set <strong>Data Source</strong> to <strong>AAPS</strong> (this is the default).
+                  Open <strong>Garmin Connect → My Device → Watch Faces → LoopFace → Settings</strong>.
+                  Under <strong>Data Source</strong>, choose <strong>AAPS</strong> (this is the default).
                   Leave the "Request Key" field blank.
                 </p>
               </div>
@@ -926,7 +926,7 @@
           </div>
           <div class="callout callout--info" style="margin-top:1rem;margin-bottom:0">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span><strong>IOB, COB and Basal Rate</strong> are available with AAPS and Spike. Nightscout also shows these if a looping system is writing to your site. All three are hidden when using xDrip+, Juggluco or Dexcom, which do not expose pump data. You can display basal rate as U/h instead of % — enable <strong>Show BR as U/h</strong> and enter your <strong>Base Basal Rate</strong> in settings.</span>
+            <span><strong>IOB, COB and Basal Rate</strong> are available with AAPS and Spike. Nightscout also shows these if a looping system is writing to your site. All three are hidden when using xDrip+, Juggluco or Dexcom, which do not expose pump data. To see basal rate in U/h instead of %, turn on <strong>Show BR as U/h</strong> in settings and enter your rate under <strong>Base Basal Rate</strong>.</span>
           </div>
         </div>
 
@@ -1099,8 +1099,8 @@
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Select Nightscout and paste your URL</h3>
                 <p class="instr-step__copy">
-                  Set <strong>Data Source</strong> to <strong>Nightscout</strong>, then paste your full
-                  URL (including the token if required) into the <strong>Nightscout URL</strong> field.
+                  Under <strong>Data Source</strong>, choose <strong>Nightscout</strong>. Then paste your full
+                  URL (including the token if required) under <strong>Nightscout URL</strong>.
                 </p>
               </div>
             </li>
@@ -1150,7 +1150,7 @@
               <span class="instr-step__num">3</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Select Juggluco in LoopFace settings</h3>
-                <p class="instr-step__copy">In <strong>Garmin Connect → LoopFace → Settings → Data Source</strong>, select <strong>Juggluco</strong>. Leave <strong>Juggluco URL</strong> as it is.</p>
+                <p class="instr-step__copy">In <strong>Garmin Connect → LoopFace → Settings → Data Source</strong>, select <strong>Juggluco</strong>. There is no need to change <strong>Juggluco URL</strong>.</p>
               </div>
             </li>
           </ol>
@@ -1191,14 +1191,14 @@
               <span class="instr-step__num">3</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Enter your Dexcom account</h3>
-                <p class="instr-step__copy">Fill in <strong>Dexcom User Name</strong> and <strong>Dexcom Password</strong>: the account of the person wearing the sensor, not a follower's. The user name is whatever you sign in to the Dexcom app with: a user name, an email address, or a phone number with its country code.</p>
+                <p class="instr-step__copy">Enter your sign-in under <strong>Dexcom User Name</strong> and <strong>Dexcom Password</strong>. It must be the account of the person wearing the sensor, not a follower's. The user name is whatever you sign in to the Dexcom app with: a user name, an email address, or a phone number with its country code.</p>
               </div>
             </li>
             <li class="instr-step">
               <span class="instr-step__num">4</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Choose your region</h3>
-                <p class="instr-step__copy">Set <strong>Dexcom Region</strong> to <strong>United States</strong>, <strong>Outside the US</strong> or <strong>Japan</strong>, to match where your Dexcom account was created.</p>
+                <p class="instr-step__copy">Under <strong>Dexcom Region</strong>, choose where your Dexcom account was created: <strong>United States</strong>, <strong>Outside the US</strong> or <strong>Japan</strong>.</p>
               </div>
             </li>
             <li class="instr-step">
@@ -1279,7 +1279,7 @@
               <span class="instr-step__num">1</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Fonts</h3>
-                <p class="instr-step__copy"><strong>Number Font</strong> sets the time, glucose and delta: twelve styles, or Garmin's built-in font. <strong>Text Font</strong> sets the small values and labels. Each is sized for your watch.</p>
+                <p class="instr-step__copy">With <strong>Number Font</strong> you choose the font of the time, glucose and delta: one of twelve styles, or Garmin's built-in font. With <strong>Text Font</strong> you choose the font of the small values and labels. Each is sized for your watch.</p>
               </div>
           </li>
             <li class="instr-step">
@@ -1300,7 +1300,7 @@
               <span class="instr-step__num">4</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Graph</h3>
-                <p class="instr-step__copy">The graph marks your low and high limits. <strong>Graph Hour Marks</strong> adds the 1 hour and 2 hour marks under it. <strong>Show BG Graph</strong> hides the graph altogether.</p>
+                <p class="instr-step__copy">The graph marks your low and high limits. Turn on <strong>Graph Hour Marks</strong> to add the 1 hour and 2 hour marks under it. Turn off <strong>Show BG Graph</strong> to hide the graph altogether.</p>
               </div>
             </li>
             <li class="instr-step">
@@ -1358,7 +1358,7 @@
               <span class="instr-step__num">3</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Add the field to an activity</h3>
-                <p class="instr-step__copy">On the watch, open an activity such as Run, then its settings: <strong>Data Screens</strong>, pick a screen, and set one of its fields to <strong>Connect IQ → <span class="notranslate" translate="no">LoopFace Field</span></strong> (the exact menus vary by watch). It shows your glucose, trend arrow, change and how old the reading is. Given half the screen or the whole of it, it adds the last two hours as a line: green in range, orange above, red below.</p>
+                <p class="instr-step__copy">On the watch, open an activity such as Run, then its settings: <strong>Data Screens</strong>, pick a screen, and for one of its fields choose <strong>Connect IQ → <span class="notranslate" translate="no">LoopFace Field</span></strong> (the exact menus vary by watch). It shows your glucose, trend arrow, change and how old the reading is. Given half the screen or the whole of it, it adds the last two hours as a line: green in range, orange above, red below.</p>
               </div>
           </li>
           <li class="instr-step">
@@ -1424,15 +1424,15 @@
             <p class="trouble-item__a">
               Check that the web server is enabled in your companion app. Verify your watch is connected
               to your phone via Bluetooth and that Garmin Connect is running (it can be in the background).
-              Make sure you selected the correct Data Source in LoopFace settings. Wait at least 5 minutes
+              In LoopFace settings, check that you chose the right app under Data Source. Wait at least 5 minutes
               — updates are limited to every 5 minutes by the Garmin SDK.
             </p>
           </div>
           <div class="trouble-item">
             <p class="trouble-item__q">The watch shows "HTTP 400" or "Invalid Format"</p>
             <p class="trouble-item__a">
-              The selected data source doesn't match what's running on your phone. Double-check your
-              Data Source setting in LoopFace matches the app you configured (AAPS, xDrip+, Juggluco or Spike).
+              The selected data source doesn't match what's running on your phone. In LoopFace settings,
+              check that you chose the app you set up (AAPS, xDrip+, Juggluco or Spike) under Data Source.
               Restart both your companion app and Garmin Connect.
             </p>
           </div>
@@ -1486,8 +1486,8 @@
           <div class="trouble-item">
             <p class="trouble-item__q">Nightscout data is not loading on the watch</p>
             <p class="trouble-item__a">
-              Make sure the <strong>Nightscout URL</strong> field in LoopFace settings contains your full
-              <code>sgv.json</code> URL including <code>https://</code>. Verify the URL returns data when
+              In LoopFace settings, check that you entered your full <code>sgv.json</code> URL,
+              including <code>https://</code>, under <strong>Nightscout URL</strong>. Verify the URL returns data when
               opened in your phone's browser. If your site requires authentication, append
               <code>?token=YOUR_READ_TOKEN</code> to the URL. Also confirm your phone has an active
               internet connection — unlike AAPS, xDrip+, Juggluco and Spike, Nightscout requires internet access.
@@ -1597,7 +1597,8 @@
     }, { rootMargin: "-30% 0px -60% 0px" });
     sections.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
   </script>
-  <script src="../i18n.js"></script>
+  <script src="../glossary.js?v=2"></script>
+  <script src="../i18n.js?v=3"></script>
 </body>
 
 </html>
