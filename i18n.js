@@ -202,7 +202,10 @@ async function applyLanguage(code) {
     // event with the same value is ignored, so step through "" first.
     // Nothing to do when the page already shows a translation.
     const cls = document.documentElement.classList;
-    if ((cls.contains("translated-ltr") || cls.contains("translated-rtl")) && document.querySelector("font[style]")) return;
+    // Google's older method leaves <font> wrappers; its newer one rewrites
+    // the text in place and sets the page's lang.
+    const shown = document.querySelector("font[style]") || document.documentElement.lang === targetCode;
+    if ((cls.contains("translated-ltr") || cls.contains("translated-rtl")) && shown) return;
     select.value = "";
     select.dispatchEvent(new Event("change", { bubbles: true }));
     await new Promise((resolve) => setTimeout(resolve, 1200));

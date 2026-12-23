@@ -1293,7 +1293,7 @@
               <span class="instr-step__num">3</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Data fields</h3>
-                <p class="instr-step__copy">The three fields at the top left, the one beside the time and the two at the bottom can each show something else, or nothing. The top three offer IOB, COB, basal rate, heart rate, pulse ox, stress, solar intensity, sunrise and sunset, VO2 max, calories, floors climbed and <strong>Temperature</strong> (from 2.0.8): the current temperature from Garmin's weather, in °C or °F as your watch is set. Sunrise and sunset shows the next one of the two; from 2.0.8 it finds your location from the weather your phone syncs to the watch, so it shows a time once Garmin Connect has synced weather. Solar intensity shows on watches with a solar panel. The one beside the time and the two at the bottom can also show <strong>Notifications</strong>: how many notifications are waiting on your watch (from 2.0.5; Garmin gives watch faces one total for all apps).</p>
+                <p class="instr-step__copy">The three fields at the top left, the one beside the time and the two at the bottom can each show something else, or nothing. The top three offer <strong>IOB (AAPS)</strong>, <strong>COB (AAPS)</strong>, <strong>Basal Rate (AAPS)</strong>, <strong>Heart Rate</strong>, <strong>Pulse Ox (SpO2)</strong>, <strong>Stress</strong>, <strong>Solar Intensity</strong>, <strong>Sunrise / Sunset</strong>, <strong>VO2 Max</strong>, <strong>Calories</strong>, <strong>Floors Climbed</strong> and <strong>Temperature</strong>. <strong>Temperature</strong> (from 2.0.8) is the current temperature in the weather report on your watch, in °C or °F as your watch is set. At night, <strong>Sunrise / Sunset</strong> shows when the sun will rise. During the day, it shows when the sun will set. <strong>Solar Intensity</strong> works on watches with a solar panel. The field beside the time and the two at the bottom can also show <strong>Notifications</strong>: the number of unread notifications on your watch (from 2.0.5; Garmin gives watch faces one total for all apps).</p>
               </div>
             </li>
             <li class="instr-step">
@@ -1372,7 +1372,7 @@
               <span class="instr-step__num">5</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Use the app from your glance list</h3>
-                <p class="instr-step__copy">Scroll up or down from the watch face to find <span class="notranslate" translate="no">LoopFace App</span> among your glances: your glucose, trend, change, how old the reading is, and the last two hours. Select it to open the full screen, which fetches a new reading straight away. Press <strong>START</strong>, or tap on a touch screen, to switch the graph between 2 and 6 hours. IOB, COB and basal show for AAPS, Spike and Nightscout.</p>
+                <p class="instr-step__copy">Scroll up or down from the watch face to find <span class="notranslate" translate="no">LoopFace App</span> among your glances: your glucose, trend, change, how old the reading is, and the last two hours. Select it to open the full screen, which fetches a new reading straight away. Press <strong>START</strong>, or tap on a touch screen, to switch the graph between 2 and 6 hours. If your data source is AAPS, Spike or Nightscout, it also shows insulin on board (IOB), carbs on board (COB) and basal.</p>
               </div>
           </li>
           <li class="instr-step">
@@ -1598,7 +1598,7 @@
     sections.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
   </script>
   <script src="../glossary.js?v=3"></script>
-  <script src="../i18n.js?v=3"></script>
+  <script src="../i18n.js?v=4"></script>
 </body>
 
 </html>
