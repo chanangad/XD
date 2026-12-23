@@ -141,6 +141,7 @@
   "Stress",
   "Sunrise / Sunset",
   "Teal",
+  "Temperature",
   "Terminal - JetBrains Mono",
   "VO2 Max",
   "Warm White",
