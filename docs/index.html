@@ -552,6 +552,28 @@
       padding-left: 1.9rem;
     }
 
+    /* ─── Error messages ──────────────────────────────────────────────── */
+    .error-title { font-size: 1rem; font-weight: 700; color: var(--ink); margin: 0 0 .4rem; scroll-margin-top: 7rem; }
+    .error-intro { font-size: .85rem; color: var(--muted); line-height: 1.65; margin: 0 0 1rem; }
+    .error-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid var(--outline);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-low);
+      font-size: .85rem;
+      line-height: 1.6;
+      margin: 0 0 1rem;
+    }
+    .error-table th { text-align: left; font-size: .78rem; color: var(--ink); background: var(--surface-high); }
+    .error-table th, .error-table td { padding: .7rem 1rem; vertical-align: top; }
+    .error-table td { color: var(--muted); border-top: 1px solid var(--outline); }
+    .error-table td:first-child { width: 9.5rem; line-height: 2; }
+    .error-table td:nth-child(2) { width: 36%; color: var(--ink); }
+    #aaps-server { scroll-margin-top: 7rem; }
+
     /* ─── Disclaimer ──────────────────────────────────────────────────── */
     .disclaimer {
       background: var(--surface-low);
@@ -595,6 +617,13 @@
       .docs-main { padding: 1.5rem 1.25rem 4rem; }
       .quick-steps { grid-template-columns: 1fr; }
       .app-cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .error-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .error-table tbody, .error-table tr, .error-table td { display: block; }
+      .error-table tr { padding: .8rem 1rem; }
+      .error-table tr + tr { border-top: 1px solid var(--outline); }
+      .error-table td, .error-table td:first-child, .error-table td:nth-child(2) { width: auto; padding: .1rem 0; border: 0; }
     }
     @media (max-width: 520px) {
       .instr-step { grid-template-columns: 2rem 1fr; gap: 0 .6rem; }
@@ -654,6 +683,7 @@
         <span class="sidebar__label">Help</span>
         <ul class="sidebar__links">
           <li><a href="#troubleshooting" class="sidebar__link">Troubleshooting</a></li>
+          <li><a href="#errors" class="sidebar__link">Error messages</a></li>
           <li><a href="#disclaimer" class="sidebar__link">Disclaimer</a></li>
         </ul>
       </div>
@@ -886,25 +916,43 @@
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Enable the Garmin plugin</h3>
                 <p class="instr-step__copy">
-                  Go to <strong>Config Builder → Synchronization</strong> and enable the
-                  <strong>Garmin Plugin</strong>. This activates the local HTTP server on port <code>28891</code>.
+                  Go to <strong>Config Builder → Synchronization</strong> and tick <strong>Garmin</strong>.
                 </p>
                 <img src="./aaps.jpeg" alt="AndroidAPS Config Builder — enable Garmin Plugin" style="width:260px;max-width:100%;border-radius:8px;border:1px solid var(--outline);margin-top:.75rem;display:block;">
               </div>
             </li>
-            <li class="instr-step">
+            <li class="instr-step" id="aaps-server">
               <span class="instr-step__num">3</span>
+              <div class="instr-step__body">
+                <h3 class="instr-step__title">Switch on the server in AAPS</h3>
+                <p class="instr-step__copy">
+                  Tap the gear next to Garmin and switch on <strong>Local HTTP server</strong>. AAPS keeps it off by default,
+                  and without it your watch gets no glucose values. Leave the port at <code>28891</code> and
+                  <strong>Request Key</strong> empty.
+                </p>
+                <p class="instr-step__copy" style="margin-top:.6rem">
+                  If you only see <strong>Request Key</strong>, AAPS is in <strong>Simple mode</strong>, which hides this switch
+                  and keeps the server off. Turn Simple mode off in the AAPS preferences, under <strong>General</strong>,
+                  then come back to this step.
+                </p>
+                <div class="callout callout--warn" style="margin-top:.75rem;margin-bottom:0">
+                  <span>With Simple mode off, AAPS uses any advanced settings you saved earlier instead of its defaults.
+                  These can affect how it doses insulin, so check them first. If you never changed them, nothing else changes.</span>
+                </div>
+              </div>
+            </li>
+            <li class="instr-step">
+              <span class="instr-step__num">4</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Select AAPS in LoopFace settings</h3>
                 <p class="instr-step__copy">
                   Open <strong>Garmin Connect → My Device → Watch Faces → LoopFace → Settings</strong>.
                   Under <strong>Data Source</strong>, choose <strong>AAPS</strong> (this is the default).
-                  Leave the "Request Key" field blank.
                 </p>
               </div>
             </li>
             <li class="instr-step">
-              <span class="instr-step__num">4</span>
+              <span class="instr-step__num">5</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Heart rate and steps go to AAPS (optional)</h3>
                 <p class="instr-step__copy">
@@ -923,7 +971,7 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Test your connection
             </div>
-            <p class="verify-block__copy">Open your phone's browser and visit this URL. If you see JSON data with glucose values, AAPS is configured correctly.</p>
+            <p class="verify-block__copy">Open your phone's browser and visit this URL. If you see JSON data with glucose values, AAPS is configured correctly. If the page does not open, <strong>Local HTTP server</strong> is still off (step 3 above).</p>
             <div class="code-block">http://127.0.0.1:28891/sgv.json?count=12&amp;brief_mode=true</div>
           </div>
           <div class="callout callout--info" style="margin-top:1rem;margin-bottom:0">
@@ -1394,6 +1442,26 @@
           <h2 class="docs-section-title">Troubleshooting</h2>
         </div>
 
+        <h3 class="error-title" id="errors">Error messages on your watch</h3>
+        <p class="error-intro">When LoopFace has no glucose value to show, a red error message appears at the top of the watch face. Check whether the number has a minus sign: <code>HTTP -400</code> and <code>HTTP 400</code> are different errors.</p>
+        <table class="error-table">
+          <thead><tr><th scope="col">Error message</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><td class="notranslate" translate="no"><code>Waiting...</code> <code>BG Fetching...</code></td><td>LoopFace is loading your first glucose value.</td><td>Wait 5 minutes. If the message stays, check that Bluetooth is on and Garmin Connect is running.</td></tr>
+            <tr><td class="notranslate" translate="no"><code>HTTP -300</code></td><td>The app on your phone did not respond in time. Usually its server is switched off.</td><td>If you use AAPS, switch on <strong>Local HTTP server</strong> (<a href="#aaps-server" style="color:var(--accent)">AAPS setup, step 3</a>). If you use xDrip+, Juggluco or Spike, check that its web server is switched on. If you use Nightscout or Dexcom, check your phone's internet connection.</td></tr>
+            <tr><td class="notranslate" translate="no"><code>HTTP -104</code> <code>HTTP -2</code></td><td>Your watch has no connection to your phone.</td><td>Keep the phone nearby with Bluetooth on, and open Garmin Connect. If the message stays, restart the phone and the watch.</td></tr>
+            <tr><td class="notranslate" translate="no"><code>Bad URL?</code></td><td>The web address (URL) returned a page without glucose values.</td><td>If you use Nightscout, enter the full web address, ending in <code>/api/v1/entries/sgv.json</code>. If you use another app, check <strong>Data Source</strong>.</td></tr>
+            <tr><td class="notranslate" translate="no"><code>HTTP -400</code></td><td>If you use Dexcom: a bug in LoopFace 2.0.3 to 2.0.5.</td><td>Update LoopFace to the latest version.</td></tr>
+            <tr><td class="notranslate" translate="no"><code>HTTP -402</code> <code>HTTP -403</code></td><td>There was too much data for your watch's memory.</td><td>Update LoopFace to 2.0.10 or newer.</td></tr>
+            <tr><td class="notranslate" translate="no"><code>HTTP -1001</code></td><td>Your watch only accepts secure web addresses.</td><td>Your Nightscout web address must start with <code>https://</code>.</td></tr>
+            <tr><td class="notranslate" translate="no"><code>HTTP 401</code> <code>HTTP 403</code></td><td>The app or website refused access.</td><td>If you use AAPS, leave <strong>Request Key</strong> empty. If you use Nightscout, check the token in your web address.</td></tr>
+            <tr><td class="notranslate" translate="no"><code>HTTP 404</code></td><td>This web address does not exist.</td><td>Check <strong>Data Source</strong>. If you use Nightscout, check your web address for typing errors.</td></tr>
+            <tr><td class="notranslate" translate="no"><code>HTTP 500</code> <code>HTTP 502</code> <code>HTTP 503</code></td><td>The website or server has a problem.</td><td>Wait a few minutes. If you use Nightscout, check that your website opens in a browser.</td></tr>
+            <tr><td class="notranslate" translate="no"><code>No Data</code> <code>Invalid Format</code></td><td>LoopFace received no glucose values that it can use.</td><td>Check that your glucose app shows a current glucose value, and that you chose the same app under <strong>Data Source</strong>.</td></tr>
+            <tr><td class="notranslate" translate="no"><code>Dexcom login?</code></td><td>Dexcom refused the sign-in, or the details are missing.</td><td>Check the user name, password and region (<a href="#dexcom" style="color:var(--accent)">Dexcom setup</a>).</td></tr>
+          </tbody>
+        </table>
+        <p class="error-intro">If you see a different number, restart your phone. If the message comes back, <a href="../support/" style="color:var(--accent)">write to us</a> with the number and the app you use.</p>
         <div class="trouble-list">
           <div class="trouble-item">
             <p class="trouble-item__q">I updated but there is no "Customize" option on my watch</p>
@@ -1428,14 +1496,6 @@
               to your phone via Bluetooth and that Garmin Connect is running (it can be in the background).
               In LoopFace settings, check that you chose the right app under Data Source. Wait at least 5 minutes
               — updates are limited to every 5 minutes by the Garmin SDK.
-            </p>
-          </div>
-          <div class="trouble-item">
-            <p class="trouble-item__q">The watch shows "HTTP 400" or "Invalid Format"</p>
-            <p class="trouble-item__a">
-              The selected data source doesn't match what's running on your phone. In LoopFace settings,
-              check that you chose the app you set up (AAPS, xDrip+, Juggluco or Spike) under Data Source.
-              Restart both your companion app and Garmin Connect.
             </p>
           </div>
           <div class="trouble-item">
@@ -1578,6 +1638,29 @@
       }
     });
 
+    // Links in the text to a step inside one data source ("#aaps-server"), or to
+    // the data source itself ("#dexcom"): open its tab, then go there.
+    function openStep(id) {
+      const el = document.getElementById(id);
+      const panel = el && el.closest(".source-panel");
+      if (!panel) return false;
+      activateTab(panel.id.replace("cfg-", ""));
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return true;
+    }
+    document.querySelectorAll('.docs-main a[href^="#"]').forEach(link => {
+      link.addEventListener("click", e => {
+        const id = link.getAttribute("href").slice(1);
+        if (panels[id]) {
+          e.preventDefault();
+          activateTab(id);
+          scrollToSources();
+        } else if (openStep(id)) {
+          e.preventDefault();
+        }
+      });
+    });
+
     // Initial tab: ?source= query param, else a #data-source hash (deep link).
     const initial = new URLSearchParams(location.search).get("source");
     const hashTarget = location.hash.replace("#", "");
@@ -1586,6 +1669,8 @@
     } else if (panels[hashTarget]) {
       activateTab(hashTarget);
       scrollToSources();
+    } else if (hashTarget) {
+      openStep(hashTarget);
     }
 
     // Sidebar active link on scroll
@@ -1599,7 +1684,7 @@
     }, { rootMargin: "-30% 0px -60% 0px" });
     sections.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
   </script>
-  <script src="../glossary.js?v=4"></script>
+  <script src="../glossary.js?v=5"></script>
   <script src="../i18n.js?v=4"></script>
 </body>
 

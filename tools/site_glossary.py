@@ -77,6 +77,41 @@ PHRASES = {
 }
 
 
+# Names in AAPS's own menus, as AAPS 4.0.1 shows them (its strings.xml files:
+# garmin_local_http_server, garmin_request_key, pref_title_simple_mode). AAPS
+# shows English in the languages left out here, so the guide does too.
+AAPS_NAMES = {
+    'Local HTTP server': {
+        "cs": "Místní HTTP server", "da": "Lokal HTTP-server", "de": "Lokaler HTTP-Server",
+        "el": "Τοπικός διακομιστής HTTP", "es": "Servidor local HTTP",
+        "fi": "Paikallinen HTTP-palvelin", "fr": "Serveur HTTP local",
+        "hr": "Lokalni HTTP poslužitelj", "hu": "Helyi HTTP-szerver", "it": "Server HTTP locale",
+        "ko": "로컬 HTTP 서버", "nl": "Lokale HTTP-server", "no": "Lokal HTTP-server",
+        "pl": "Lokalny serwer HTTP", "pt-BR": "Servidor HTTP local", "pt-PT": "Servidor HTTP local",
+        "ru": "Локальный HTTP сервер", "sk": "Lokálny HTTP server", "sv": "Lokal HTTP server",
+        "he": "שרת HTTP מקומי", "zh-CN": "本地 HTTP 服务器", "zh-TW": "本地 HTTP 伺服器",
+    },
+    'Request Key': {
+        "cs": "Vyžadovaný klíč", "da": "Anmod om nøgle", "de": "Schlüssel anfordern",
+        "el": "Κλειδί αιτήματος", "es": "Solicitar clave", "fi": "Pyydä avain",
+        "fr": "Demande de clé", "hr": "Zatraži ključ", "hu": "Kulcs kérése",
+        "it": "Chiave di richiesta", "ko": "요청 키", "nl": "Sleutel aanvragen", "no": "Be om nøkkel",
+        "pl": "Klucz zapytania", "pt-BR": "Chave de solicitação", "pt-PT": "Chave do pedido",
+        "ru": "Ключ запроса", "sk": "Kľúč požiadavky", "sv": "Begär Nyckel", "he": "בקשת מפתח",
+        "zh-CN": "请求密钥", "zh-TW": "請求金鑰",
+    },
+    'Simple mode': {
+        "cs": "Zjednodušený režim", "da": "Simpel tilstand", "de": "Einfacher Modus",
+        "el": "Απλή λειτουργία", "es": "Modo sencillo", "fi": "Yksinkertainen tila",
+        "fr": "Mode simple", "hr": "Jednostavni način rada", "hu": "Egyszerű mód",
+        "it": "Modalità semplice", "ko": "간단 모드", "nl": "Eenvoudige modus", "no": "Enkelmodus",
+        "pl": "Tryb uproszczony", "pt-BR": "Modo simples", "pt-PT": "Modo simples",
+        "ru": "Простой режим", "sk": "Jednoduchý mód", "sv": "Enkelt läge", "he": "מצב פשוט",
+        "zh-CN": "简单模式", "zh-TW": "簡易模式",
+    },
+}
+
+
 def strings(folder):
     p = os.path.join(FACE, folder, "strings", "strings.xml")
     out = {}
@@ -97,6 +132,9 @@ def main():
         for sid in SETTING_IDS:
             if tr.get(sid):
                 words[sid][code] = tr[sid]
+    for i, (name, row) in enumerate(AAPS_NAMES.items()):
+        assert set(row) <= set(LANGS), name
+        words["Aaps%d" % i] = dict({"en": name}, **row)
     # Settings options Garmin Connect shows in English in every language.
     root = ET.parse(os.path.join(FACE, "resources", "settings", "settings.xml")).getroot()
     options = sorted({(e.text or "").strip() for e in root.iter("listEntry")
@@ -112,7 +150,7 @@ def main():
         f.write(js.replace("__DATA__", json.dumps(data, ensure_ascii=False, indent=1)))
     for k, row in PHRASES.items():
         assert set(row) == set(LANGS), (k, set(LANGS) ^ set(row))
-    missing = sorted({c for row in words.values() for c in LANGS if c not in row})
+    missing = sorted({c for row in (words[i] for i in SETTING_IDS) for c in LANGS if c not in row})
     print("%s: %d settings, %d options, %d kept names; languages missing a name: %s"
           % (OUT, len(words), len(options), len(ALWAYS) + len(BRANDS), missing or "none"))
 
