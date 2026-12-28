@@ -50,7 +50,7 @@
           <h3 class="manual-section__title">What we don't collect</h3>
           <p>LoopFace reads glucose data (from Dexcom Share, Nightscout, xDrip+, Juggluco, Spike or AAPS, per your own configuration) only to display it on your watch face — this data is never uploaded to or stored on our servers. We don't collect health data, device identifiers, advertising IDs, or analytics.</p>
           <p><strong>Dexcom.</strong> If you choose Dexcom as your data source, the Dexcom user name and password you enter are kept in LoopFace's settings on your phone and watch. From version 2.0.6, to sign in, the watch sends them through our server (on Cloudflare) to Dexcom's Share service, because Garmin watches cannot read Dexcom's sign-in reply directly. Our server passes them on and hands the watch the session Dexcom returns; it does not store or log your user name, password or session. Your glucose readings then go straight from Dexcom to your watch and do not pass through our server.</p>
-          <p><strong>Heart rate to AAPS.</strong> If you use AAPS, LoopFace sends your watch's recent average heart rate to AAPS on your own phone, with each request for readings. It goes nowhere else, and you can turn it off with the <em>Send Heart Rate to AAPS</em> setting.</p>
+          <p><strong>Heart rate and steps to AAPS.</strong> If you use AAPS, LoopFace sends your watch's recent average heart rate and, from version 2.0.11, your step total for the day to AAPS on your own phone, with each request for readings. They go nowhere else, and you can turn each off with the <em>Send Heart Rate to AAPS</em> and <em>Send Steps to AAPS</em> settings.</p>
         </div>
 
         <div class="manual-section">

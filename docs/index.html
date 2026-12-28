@@ -906,12 +906,14 @@
             <li class="instr-step">
               <span class="instr-step__num">4</span>
               <div class="instr-step__body">
-                <h3 class="instr-step__title">Heart rate goes to AAPS (optional)</h3>
+                <h3 class="instr-step__title">Heart rate and steps go to AAPS (optional)</h3>
                 <p class="instr-step__copy">
                   From LoopFace 2.0.3, each time the watch asks AAPS for readings it also sends your heart rate:
-                  the average of the last five minutes. AAPS stores it with your other data. Nothing else is sent,
-                  and it goes only to AAPS on your own phone. To stop it, turn off
-                  <strong>Send Heart Rate to AAPS</strong> in LoopFace's settings.
+                  the average of the last five minutes. AAPS stores it with your other data. From 2.0.11 it also sends
+                  your step total for the day. AAPS 4.0.1 does not read steps from Garmin watches yet and ignores them;
+                  support for them is being worked on. If your version of AAPS uses heart rate or steps in its calculations,
+                  they can change how much insulin it gives. Both go only to AAPS on your own phone. To stop them, turn off
+                  <strong>Send Heart Rate to AAPS</strong> or <strong>Send Steps to AAPS</strong> in LoopFace's settings.
                 </p>
               </div>
             </li>
@@ -1597,7 +1599,7 @@
     }, { rootMargin: "-30% 0px -60% 0px" });
     sections.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
   </script>
-  <script src="../glossary.js?v=3"></script>
+  <script src="../glossary.js?v=4"></script>
   <script src="../i18n.js?v=4"></script>
 </body>
 

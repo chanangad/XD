@@ -45,7 +45,7 @@ OTHER_SCRIPT = ["el", "he", "ja", "ko", "ru", "th", "zh-CN", "zh-TW"]
 # Setting names the guide uses, by the face's string id. Only names that
 # Garmin Connect shows translated (title="@Strings...").
 SETTING_IDS = ["SettingsDataSource", "SettingsAapsUrl", "SettingsXdripUrl", "SettingsSpikeUrl",
-               "SettingsNightscoutUrl", "SettingsCustomUrl", "SettingsSendHeartRate",
+               "SettingsNightscoutUrl", "SettingsCustomUrl", "SettingsSendHeartRate", "SettingsSendSteps",
                "SettingsJugglucoUrl", "SettingsDexcomUser", "SettingsDexcomPassword",
                "SettingsDexcomRegion", "DexcomRegionUS", "DexcomRegionOther", "DexcomRegionJapan",
                "SettingsUseMMOL", "SettingsShowGraph", "SettingsGraphHours", "SettingsShowSeconds",
