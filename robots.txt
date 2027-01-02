@@ -1,7 +1,26 @@
+# Search engines and AI tools that answer people's questions are welcome.
+# Using this site to train AI models is not.
 User-agent: *
+Content-Signal: search=yes, ai-train=no
 Allow: /
 Disallow: /success/
 Disallow: /unlock/
 Disallow: /restore/
+
+# Crawlers that collect AI training data
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: cohere-ai
+User-agent: MistralAI-Training
+User-agent: Diffbot
+User-agent: omgili
+Disallow: /
 
 Sitemap: https://loopface.app/sitemap.xml
