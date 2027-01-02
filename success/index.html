@@ -12,6 +12,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=6">
+  <style>
+    /* Shown only after a confirmed payment: the moment to ask for a follow. */
+    .follow {
+      margin: 1.4rem 0 1.7rem;
+      padding: 1.35rem 1.5rem;
+      border-radius: 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+    }
+    .follow h2 { margin: 0 0 0.4rem; font-size: 1.2rem; color: var(--ink); }
+    .follow p { margin: 0 0 1rem; color: var(--muted); line-height: 1.55; }
+    .follow__links { display: grid; gap: 0.65rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+    .follow__links a {
+      display: block; padding: 0.85rem 1.1rem; border-radius: 999px;
+      font-weight: 700; line-height: 1.3; text-align: center;
+      color: #fff; text-decoration: none; transition: filter .15s, transform .15s;
+    }
+    .follow__links a:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .follow__links a svg { width: 20px; height: 20px; margin-right: 8px; vertical-align: -4px; }
+    .follow__insta { background: linear-gradient(135deg, #515bd4, #8134af 35%, #dd2a7b 70%, #f58529); }
+    .follow__yt { background: #e60000; }
+  </style>
 </head>
 
 <body>
@@ -27,9 +49,15 @@
       <p id="success-copy" class="page-copy">
         We're confirming your support and preparing the unlock. Please keep this page open for a moment.
       </p>
-      <p id="success-status" class="helper-note">
-        Finalizing checkout...
-      </p>
+      <p id="success-status" class="helper-note"></p>
+      <div id="follow-block" class="follow" hidden>
+        <h2>Stay up to date</h2>
+        <p>New apps and watch faces, feature updates and free betas are posted on Instagram and YouTube.</p>
+        <div class="follow__links">
+          <a class="follow__insta" href="https://www.instagram.com/chandigital.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Follow us on <span class="notranslate" translate="no">Instagram</span></a>
+          <a class="follow__yt" href="https://www.youtube.com/@Chan_Digital?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12s0-3.6-.46-5.33a2.78 2.78 0 0 0-1.96-1.97C18.85 4.24 12 4.24 12 4.24s-6.85 0-8.58.46A2.78 2.78 0 0 0 1.46 6.67C1 8.4 1 12 1 12s0 3.6.46 5.33a2.78 2.78 0 0 0 1.96 1.97c1.73.46 8.58.46 8.58.46s6.85 0 8.58-.46a2.78 2.78 0 0 0 1.96-1.97C23 15.6 23 12 23 12z"/><path fill="#e60000" d="M9.75 15.27V8.73L15.5 12z"/></svg>Subscribe on <span class="notranslate" translate="no">YouTube</span></a>
+        </div>
+      </div>
       <div class="action-row">
         <a class="action-link action-link--primary" href="../">Back to support page</a>
       </div>
@@ -78,8 +106,12 @@
         successTitle.textContent = title;
       }
       successCopy.innerHTML = copy;
-      successStatus.textContent = status;
-      successStatus.className = `helper-note helper-note--${kind}`;
+      // The heading and text already say what happened. The note is kept only for an
+      // error detail from the payment provider (kind "error"); empty, it is not shown.
+      successStatus.textContent = kind === "error" ? status : "";
+      successStatus.className = `helper-note helper-note--${kind === "error" ? "warn" : kind}`;
+      const followBlock = document.getElementById("follow-block");
+      if (followBlock) { followBlock.hidden = copy !== PAID_COPY; }
     }
 
     const PAID_COPY = "Thank you for supporting development! Return to the watch face — it unlocks itself automatically within a few minutes once it next syncs.";
@@ -124,7 +156,7 @@
           setMessage("Support Received", PAID_COPY, "PayPal checkout confirmed.", "ok");
           markSupported();
         } catch (error) {
-          setMessage("Checkout Not Completed", NOT_CHARGED_COPY, error.message, "warn");
+          setMessage("Checkout Not Completed", NOT_CHARGED_COPY, error.message, "error");
         }
         return;
       }
@@ -143,7 +175,7 @@
         if (!claimCode) {
           setMessage(
             "Unlock Status Unknown",
-            "The checkout returned successfully, but the claim code was missing from the return URL.",
+            "The checkout returned successfully, but the claim code was missing from the return URL. Please reopen the support page from your watch face and try again.",
             "Please reopen the support page from your watch face and try again.",
             "warn"
           );
