@@ -6,8 +6,8 @@ Nightscout, Dexcom, IOB, mg/dL ...). This writes glossary.js, which runs on
 every page before Google loads. It marks each such name, lets Google
 translate the sentence around it, then puts back the name as written, or a
 setting's name as the face (and Garmin Connect) shows it in that language,
-from resources-<lang>/strings. Options Garmin Connect lists in English stay
-English. See tools/glossary_runtime.js.
+from resources-<lang>/strings. The choices inside a setting are translated
+too since LoopFace 2.2.0; those listed in English stay English. See tools/glossary_runtime.js.
 
     python3 tools/site_glossary.py [path/to/xdrip-watchface]
 
@@ -135,12 +135,22 @@ def main():
     for i, (name, row) in enumerate(AAPS_NAMES.items()):
         assert set(row) <= set(LANGS), name
         words["Aaps%d" % i] = dict({"en": name}, **row)
-    # Settings options Garmin Connect shows in English in every language.
+    # Choices Garmin Connect shows in English in every language.
     root = ET.parse(os.path.join(FACE, "resources", "settings", "settings.xml")).getroot()
     options = sorted({(e.text or "").strip() for e in root.iter("listEntry")
                       if e.text and not e.text.strip().startswith("@")})
+    # The choices that are translated (from 2.2.0), without the colour names,
+    # which the site does not use.
+    ids = sorted({e.text.strip()[9:] for e in root.iter("listEntry")
+                  if e.text and re.match(r"\s*@Strings\.Opt", e.text)})
+    choices = {sid: {"en": en[sid]} for sid in ids}
+    for code, folder in LANGS.items():
+        tr = strings("resources-" + folder)
+        for sid in ids:
+            choices[sid][code] = tr[sid]
     data = {"always": ALWAYS, "brands": BRANDS, "otherScript": OTHER_SCRIPT,
             "options": options,
+            "choices": choices,
             "phrases": PHRASES,
             "settings": words}
     js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "glossary_runtime.js")).read()
@@ -151,8 +161,8 @@ def main():
     for k, row in PHRASES.items():
         assert set(row) == set(LANGS), (k, set(LANGS) ^ set(row))
     missing = sorted({c for row in (words[i] for i in SETTING_IDS) for c in LANGS if c not in row})
-    print("%s: %d settings, %d options, %d kept names; languages missing a name: %s"
-          % (OUT, len(words), len(options), len(ALWAYS) + len(BRANDS), missing or "none"))
+    print("%s: %d settings, %d translated choices, %d English options, %d kept names; languages missing a name: %s"
+          % (OUT, len(words), len(choices), len(options), len(ALWAYS) + len(BRANDS), missing or "none"))
 
 
 if __name__ == "__main__":

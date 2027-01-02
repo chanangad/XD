@@ -62,7 +62,7 @@
     if (p) return G.phrases[p][lang] || p;
     var id = el.getAttribute("data-g");
     if (!id) return el.getAttribute("data-k");
-    var row = G.settings[id];
+    var row = G.settings[id] || G.choices[id];
     var w = (lang !== "en" && row[lang]) || row.en;
     return el.hasAttribute("data-g-bare") ? w.replace(/\s*[(（][^)）]*[)）]\s*$/, "") : w;
   }
@@ -143,8 +143,16 @@
       el.removeAttribute("translate");
       tag(el, el.textContent.trim());
     });
-    // An option Garmin Connect lists in English ("Custom URL" under Data
-    // Source) stays English, even where a setting has the same name.
+    // A choice inside a setting ("Heart Rate", "None"), where it stands alone
+    // in bold: everyday words, so they are never looked for in running text.
+    var choices = {};
+    Object.keys(G.choices).forEach(function (id) { choices[G.choices[id].en] = id; });
+    document.querySelectorAll("strong, b, em").forEach(function (el) {
+      var t = el.textContent.trim();
+      if (choices[t] && !el.children.length && !isShielded(el)) el.setAttribute("data-g", choices[t]);
+    });
+    // An option Garmin Connect lists in English ("IOB (AAPS)") stays English,
+    // even where a setting has the same name.
     var options = {};
     G.options.forEach(function (o) { options[o] = true; });
     document.querySelectorAll("strong, b, em").forEach(function (el) {

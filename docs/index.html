@@ -572,6 +572,8 @@
     .error-table td { color: var(--muted); border-top: 1px solid var(--outline); }
     .error-table td:first-child { width: 9.5rem; line-height: 2; }
     .error-table td:nth-child(2) { width: 36%; color: var(--ink); }
+    .error-table--two td:first-child { line-height: inherit; color: var(--ink); }
+    .error-table--two td:nth-child(2) { width: auto; color: var(--muted); }
     #aaps-server { scroll-margin-top: 7rem; }
 
     /* ─── Disclaimer ──────────────────────────────────────────────────── */
@@ -1336,7 +1338,7 @@
               <span class="instr-step__num">2</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Colours</h3>
-                <p class="instr-step__copy">Set the glucose colour for <strong>in range</strong>, <strong>high</strong> and <strong>low</strong>, the colours of the <strong>hours</strong> and <strong>minutes</strong>, and the colours of the <strong>values</strong>, <strong>labels</strong> and <strong>icons</strong>. &ldquo;Default&rdquo; keeps the face's own colour. Watches with a memory-in-pixel screen only offer colours that screen can show exactly.</p>
+                <p class="instr-step__copy">Set the glucose colour for <strong>in range</strong>, <strong>high</strong> and <strong>low</strong>, the colours of the <strong>hours</strong> and <strong>minutes</strong>, and the colours of the <strong>values</strong>, <strong>labels</strong> and <strong>icons</strong>. Choose <strong>Default</strong> to keep the face's own colour. Watches with a memory-in-pixel screen only offer colours that screen can show exactly.</p>
               </div>
             </li>
             <li class="instr-step">
@@ -1349,26 +1351,44 @@
             <li class="instr-step">
               <span class="instr-step__num">4</span>
               <div class="instr-step__body">
+                <h3 class="instr-step__title">Larger text at the top</h3>
+                <p class="instr-step__copy">From 2.2.0, LoopFace uses a larger text size at the top of the screen when you show fewer fields beside your glucose reading. To remove a field, set <strong>Left Slot 1</strong>, <strong>Left Slot 2</strong> or <strong>Left Slot 3</strong> to <strong>None</strong>.</p>
+                <img src="../assets/feature-top-row.jpg?v=1" alt="LoopFace on three watches: two large fields beside the glucose, the glucose alone and very large, and one larger field beside a larger glucose" width="1200" height="620" loading="lazy" style="width:100%;max-width:640px;height:auto;border-radius:8px;border:1px solid var(--outline);margin-top:.75rem;display:block;">
+                <table class="error-table error-table--two" style="margin-top:.75rem;">
+                  <thead><tr><th scope="col">Number of fields</th><th scope="col">What the top row shows</th></tr></thead>
+                  <tbody>
+                    <tr><td>3 fields</td><td>Three fields in small text beside your glucose reading, as before.</td></tr>
+                    <tr><td>2 fields</td><td>Two fields in the same text size as your glucose reading.</td></tr>
+                    <tr><td>1 field</td><td>One field and your glucose reading, both in larger text.</td></tr>
+                    <tr><td>No fields</td><td>Only your glucose reading, in very large text, with the trend arrow and the delta beside it.</td></tr>
+                  </tbody>
+                </table>
+                <p class="instr-step__copy" style="margin-top:.75rem;">The larger text sizes work with the twelve LoopFace fonts, not with Garmin's built-in font. The fēnix 6, 6 Pro, 6S, 6S Pro and Forerunner 945 have too little memory for this, so the top row stays the same on those watches.</p>
+              </div>
+            </li>
+            <li class="instr-step">
+              <span class="instr-step__num">5</span>
+              <div class="instr-step__body">
                 <h3 class="instr-step__title">Graph</h3>
                 <p class="instr-step__copy">The graph marks your low and high limits. Turn on <strong>Graph Hour Marks</strong> to add the 1 hour and 2 hour marks under it. Turn off <strong>Show BG Graph</strong> to hide the graph altogether.</p>
               </div>
             </li>
             <li class="instr-step">
-              <span class="instr-step__num">5</span>
+              <span class="instr-step__num">6</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Always-on (AMOLED watches)</h3>
                 <p class="instr-step__copy">From 2.0.5, when your wrist is down LoopFace shows the time, your glucose with its trend arrow and change, and how long ago the reading came in, dimmed and moving slightly each minute to protect the screen. To use it, turn on <strong>Always On</strong> in your watch's display settings (under <strong>Settings → Display</strong>; the exact menu varies by watch). Watches with a memory-in-pixel screen keep the full face on at all times.</p>
               </div>
             </li>
             <li class="instr-step">
-              <span class="instr-step__num">6</span>
+              <span class="instr-step__num">7</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">12-hour or 24-hour time</h3>
                 <p class="instr-step__copy">LoopFace follows your watch's own time format, so there is no setting for it in LoopFace. Change it on the watch under <strong>Settings → System → Time → Time Format</strong> (on some watches <strong>Settings → System → Time Format</strong>), or in Garmin Connect in your device's <strong>System</strong> settings. In 12-hour mode the time shows without a leading zero, such as 9:06 (from 2.0.6).</p>
               </div>
             </li>
             <li class="instr-step">
-              <span class="instr-step__num">7</span>
+              <span class="instr-step__num">8</span>
               <div class="instr-step__body">
                 <h3 class="instr-step__title">Changing settings on the watch</h3>
                 <p class="instr-step__copy">Open your watch's list of watch faces, select LoopFace and choose <strong>Customize</strong>. Fonts and colours are picked from a grid, so you see each one before choosing. Addresses, the Dexcom account and other typed settings are on the phone only. If there is no <strong>Customize</strong> after updating from an older version, see <a href="#troubleshooting" style="color:var(--accent)">Troubleshooting</a>.</p>
@@ -1684,7 +1704,7 @@
     }, { rootMargin: "-30% 0px -60% 0px" });
     sections.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
   </script>
-  <script src="../glossary.js?v=5"></script>
+  <script src="../glossary.js?v=6"></script>
   <script src="../i18n.js?v=4"></script>
 </body>
 
